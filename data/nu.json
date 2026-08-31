@@ -14,10 +14,11 @@
     {
       "t": "De Watertoren in INSIDE Rotterdam",
       "y": "Zomer 2026",
-      "d": "Over Utopia in het Engelstalige blad INSIDE Rotterdam \"From visionary architecture and engineering to artists' studios, workshops and cultural spaces, the Water Tower perfectly reflects what makes Rotterdam so unique: respecting its heritage while embracing the future.\nSometimes, the city's most fascinating stories aren't the ones towering over the skyline, they're the ones hidden in plain sight.\"",
+      "d": "Over Utopia in het Engelstalige blad INSIDE Rotterdam",
       "imgs": [
         {
-          "s": "media/In Side Rotterdam.png"
+          "s": "media/In Side Rotterdam.png",
+          "c": "\"From visionary architecture and engineering to artists' studios, workshops and cultural spaces, the Water Tower perfectly reflects what makes Rotterdam so unique: respecting its heritage while embracing the future. Sometimes, the city's most fascinating stories aren't the ones towering over the skyline, they're the ones hidden in plain sight.\""
         }
       ]
     },
