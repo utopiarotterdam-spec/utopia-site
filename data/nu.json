@@ -1,8 +1,19 @@
 {
   "items": [
     {
-      "y": "nov 2026",
+      "t": "GRAW",
+      "y": "19 September 2026",
+      "d": "Ook dit jaar doet Utopia weer mee met GRAW!",
+      "imgs": [
+        {
+          "s": "media/250920-BC-GRAW-Zaterdag-LOWRE-113-1-320x0-c-default.jpg",
+          "c": "Ook dit jaar doet Utopia weer mee met GRAW, kom ons bezoeken op de 19-20 september. Met oa. live muziek, exposities, wandelroute door Utopia, Tosti Club en een drankje in Café TomTom."
+        }
+      ]
+    },
+    {
       "t": "Adriaan solo in Rotown",
+      "y": "nov 2026",
       "lid": "Adriaan Persons",
       "d": "Adriaan speelt zijn solo-act in Rotown.",
       "imgs": [
@@ -13,8 +24,8 @@
       ]
     },
     {
-      "y": "mei 2026",
       "t": "Jelle bij de VPRO",
+      "y": "mei 2026",
       "lid": "Jelle Feringa",
       "d": "Jelle is te zien in een uitzending van de VPRO.",
       "imgs": [
@@ -25,8 +36,8 @@
       ]
     },
     {
-      "y": "2026",
       "t": "Lysander Klinkenberg, lid bij Utopia",
+      "y": "2026",
       "lid": "Lysander Klinkenberg",
       "d": "Bouwend architect Lysander Klinkenberg sluit zich aan bij Utopia.",
       "imgs": [
@@ -37,8 +48,8 @@
       ]
     },
     {
-      "y": "2026",
       "t": "Rosalie op de cover van NRC",
+      "y": "2026",
       "lid": "Rosalie Wammes",
       "d": "Werk van Rosalie haalt de voorpagina van NRC.",
       "imgs": [
@@ -49,8 +60,8 @@
       ]
     },
     {
-      "y": "okt 2025",
       "t": "Kelly op het AFFR",
+      "y": "okt 2025",
       "lid": "Kelly Vincent",
       "d": "Kelly organiseert 'Architects of the After Hours' in Lantarenvenster.",
       "imgs": [
@@ -61,8 +72,8 @@
       ]
     },
     {
-      "y": "2025",
       "t": "Marieke wint het heksenmonument",
+      "y": "2025",
       "lid": "Marieke van der Meer",
       "d": "Marieke wint het ontwerp voor het nationale heksenmonument.",
       "imgs": [
@@ -73,8 +84,8 @@
       ]
     },
     {
-      "y": "2025",
       "t": "Hans' kadeboek in het Fotomuseum",
+      "y": "2025",
       "lid": "Hans van den Tol",
       "d": "Hans' kadeboek wordt opgenomen in het Nederlands Fotomuseum.",
       "imgs": [
@@ -85,8 +96,8 @@
       ]
     },
     {
-      "y": "2025",
       "t": "Hans' giraffe in een boek over Koolhaas",
+      "y": "2025",
       "lid": "Hans Werlemann",
       "d": "De giraffe van Hans speelt een rol in 'The House of Dr Koolhaas'.",
       "imgs": [
@@ -97,8 +108,8 @@
       ]
     },
     {
-      "y": "2024",
       "t": "Maud in het Rijksmuseum van Oudheden",
+      "y": "2024",
       "lid": "Maud Timmermans",
       "d": "Keramist Maud Timmermans exposeert van april tot augustus 2024 in het Rijksmuseum van Oudheden in Leiden, met haar project TIMM x Thole.",
       "imgs": [
