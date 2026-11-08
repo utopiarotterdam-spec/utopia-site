@@ -2,8 +2,8 @@
   "items": [
     {
       "t": "GRAW",
-      "y": "19 September 2026",
-      "d": "Ook dit jaar doet Utopia weer mee met GRAW!",
+      "y": "19 en 20 september 2026",
+      "d": "Ook dit jaar doet Utopia weer mee met GRAW, op zaterdag 19 en zondag 20 september!",
       "imgs": [
         {
           "s": "media/250920-BC-GRAW-Zaterdag-LOWRE-113-1-320x0-c-default-1.jpg",
@@ -19,6 +19,44 @@
         {
           "s": "media/In Side Rotterdam.png",
           "c": "\"From visionary architecture and engineering to artists' studios, workshops and cultural spaces, the Water Tower perfectly reflects what makes Rotterdam so unique: respecting its heritage while embracing the future. Sometimes, the city's most fascinating stories aren't the ones towering over the skyline, they're the ones hidden in plain sight.\""
+        }
+      ]
+    },
+    {
+      "t": "Visiedag Utopia",
+      "y": "Zomer 2026",
+      "d": "Leden van Utopia bespreken met elkaar de visie: waar staan we en waar gaan we naartoe? Met als centrale thema: hoe ziet Utopia de toekomst voor zich de komende 50 jaar?",
+      "imgs": [
+        {
+          "s": "media/nu/visiedag-utopia-1.jpg",
+          "c": "Foto's van de visiedag"
+        },
+        {
+          "s": "media/nu/visiedag-utopia-2.jpg",
+          "c": "Foto's van de visiedag"
+        },
+        {
+          "s": "media/nu/visiedag-utopia-3.jpg",
+          "c": "Foto's van de visiedag"
+        }
+      ]
+    },
+    {
+      "t": "Klusdagen bij Utopia",
+      "y": "2026",
+      "d": "Utopia is do-it-yourself: samen werken we eraan om Utopia mooi te houden.",
+      "imgs": [
+        {
+          "s": "media/nu/klusdagen-1.jpg",
+          "c": "Stijn en Victor brengen isolatie aan in Hal 1"
+        },
+        {
+          "s": "media/nu/klusdagen-3.jpg",
+          "c": "Stephan schuurt de deur van Hal 1"
+        },
+        {
+          "s": "media/nu/klusdagen-4.jpg",
+          "c": "Adriaan en Maud knappen samen de deuren op"
         }
       ]
     },
@@ -83,14 +121,22 @@
       ]
     },
     {
-      "t": "Marieke wint het heksenmonument",
-      "y": "2025",
+      "t": "Marieke's koeien terug in De Esch",
+      "y": "juni 2025",
       "lid": "Marieke van der Meer",
-      "d": "Marieke wint het ontwerp voor het nationale heksenmonument.",
+      "d": "In opdracht van de gemeente maakten Marieke van der Meer en Vadim Gryadov twee nieuwe metalen koeien voor De Esch. Sinds juni 2025 staan ze weer langs het Lage Filterpad.",
       "imgs": [
         {
-          "s": "media/nu/marieke-wint-het-heksenmonument.jpg",
-          "c": "Historische gravure bij Marieke's winnende ontwerp voor het heksenmonument."
+          "s": "media/nu/koeien-de-esch-1.jpg",
+          "c": "Lus voor lus gebogen en gelast: Marieke en Vadim aan het werk. Foto: David Rozing"
+        },
+        {
+          "s": "media/nu/koeien-de-esch-2.jpg",
+          "c": "De oude koeien waren jarenlang een herkenningspunt voor de buurt, tot ze een paar jaar geleden werden weggehaald."
+        },
+        {
+          "s": "media/nu/koeien-de-esch-3.jpg",
+          "c": "De nieuwe koeien staan in de bloemenweide langs het Lage Filterpad, beheerd door GroenWaarde."
         }
       ]
     },

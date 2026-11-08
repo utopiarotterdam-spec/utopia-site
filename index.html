@@ -13,7 +13,7 @@
 <meta property="og:locale" content="nl_NL">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -75,9 +75,11 @@ h2{font-family:var(--font-base);font-weight:700;font-size:clamp(30px,5vw,48px);l
 #toennu{position:relative}
 .tn-header{padding-top:64px;display:flex;align-items:center;justify-content:center;background:var(--bg);min-height:50vh}.tn-tower{max-height:45vh;width:auto;height:auto;object-fit:contain;display:block}.tn-pager{position:sticky;top:0;height:100vh;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .tn-pager::-webkit-scrollbar{display:none}
-.tn-slide{min-width:80%;height:100%;overflow:hidden;display:flex;flex-direction:column}
+.tn-slide{min-width:80%;height:100%;overflow:hidden;display:flex;flex-direction:column;background-image:radial-gradient(circle, rgba(17,17,17,.13) 1.5px, transparent 1.6px);background-size:30px 30px;background-position:center top}
+.tn-label{background:transparent}
+.tn-colscroll{background-image:none !important}
 .tn-label{flex:none;display:flex;align-items:center;justify-content:center;padding:clamp(104px,13vh,124px) 22px 10px}
-.tn-label span{white-space:nowrap;font-family:var(--font-base);font-weight:700;text-transform:uppercase;font-size:clamp(26px,4.2vw,46px);letter-spacing:.02em;color:var(--ink);line-height:1}
+.tn-label span{white-space:nowrap;font-family:var(--font-base);font-weight:700;text-transform:uppercase;font-size:clamp(34px,5.46vw,60px);letter-spacing:.02em;color:var(--ink);line-height:1}
 #slideToen .tn-label span{font-style:italic}
 .tn-colscroll{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background-image:radial-gradient(circle, rgba(17,17,17,.13) 1.5px, transparent 1.6px);background-size:30px 30px;background-position:center top}
 .tn-colscroll::-webkit-scrollbar{display:none}
@@ -89,8 +91,16 @@ h2{font-family:var(--font-base);font-weight:700;font-size:clamp(30px,5vw,48px);l
 .tn-list{position:relative;flex:1;min-height:0;padding-bottom:90px}
 .tn-list::before{content:"";position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:4px;background:#39ff14;z-index:0}
 .tn-item{position:relative;z-index:1;padding:0 0 52px}
-.tn-text{background:#e2e2de;padding:14px 16px;border-radius:0}
-.tn-lidlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer}
+.tn-text{background:#ffffff;padding:14px 16px;border-radius:0}
+/* foto + tekst als één kaart met één schaduw */
+.tn-kaart{background:#ffffff;box-shadow:0 3px 14px rgba(0,0,0,.14)}
+.tn-kaart .tn-media{margin-bottom:0}
+.tn-kaart .tn-media.single .tn-fig{box-shadow:none}
+/* meerdere foto's: collage los erboven, tekstvak eronder met eigen schaduw */
+.tn-kaart.multi{background:none;box-shadow:none}
+.tn-kaart.multi .tn-media{margin-bottom:14px}
+.tn-kaart.multi .tn-text{box-shadow:0 3px 14px rgba(0,0,0,.14)}
+.tn-lidlink{color:inherit;text-decoration:none;cursor:pointer}
 .tn-lidlink:hover{color:var(--groen)}
 .tn-media{margin-bottom:14px}
 .tn-fig{position:relative;display:block;width:100%;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.14)}
@@ -100,7 +110,7 @@ h2{font-family:var(--font-base);font-weight:700;font-size:clamp(30px,5vw,48px);l
 .tn-reveal.go .tn-tile{opacity:0;transform:scale(.35)}
 .tn-revtext{position:absolute;inset:0;z-index:1;padding:16px;color:#111;font-family:var(--font-base);font-weight:700;font-size:clamp(14px,2.2vw,20px);line-height:1.25;text-align:left;overflow:hidden;transition:opacity .3s ease}
 .tn-reveal.go .tn-revtext{opacity:0}
-.tn-fig figcaption{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-start;text-align:left;background:#39ff14;color:#111;font-family:var(--font-base);font-weight:700;font-size:clamp(14px,2.2vw,20px);line-height:1.25;padding:16px;opacity:0;transition:opacity .25s;overflow:hidden;z-index:4}
+.tn-fig figcaption{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-start;text-align:left;background:#39ff14;color:#111;font-family:var(--font-base);font-weight:700;font-size:clamp(24px,3.6vw,34px);line-height:1.15;padding:20px;opacity:0;transition:opacity .25s;overflow:hidden;z-index:4}
 .tn-fig:hover figcaption{opacity:1}
 .tn-media.stack{position:relative}
 .tn-media.stack .tn-fig{width:80%}
@@ -109,11 +119,11 @@ h2{font-family:var(--font-base);font-weight:700;font-size:clamp(30px,5vw,48px);l
 .tn-media.stack .tn-fig:nth-child(3){margin-top:-5%;transform:rotate(-1.5deg)}
 .tn-media.stack .tn-fig:nth-child(4){margin-left:auto;margin-top:-6%;transform:rotate(2.5deg)}
 .tn-item h4{font-family:var(--font-tijdlijn);font-weight:700;font-size:clamp(20px,4.6vw,29px);line-height:1.12}
-.tn-item h4 .yr{color:var(--muted)}
+.tn-item h4 .yr{color:var(--muted);font-family:var(--font-base)}
 .tn-item h4 .yr::before{content:"· "}
 .tn-item p{font-family:var(--font-tijdlijn);font-weight:400;color:var(--ink);margin-top:10px;font-size:clamp(16px,2.5vw,21px);line-height:1.45}
 @media (min-width:768px){
-  .tn-media,.tn-text{max-width:500px;margin-left:auto;margin-right:auto}
+  .tn-kaart{max-width:500px;margin-left:auto;margin-right:auto}
 }
 @media (min-width:1000px){
   .tn-pager{overflow-x:hidden;scroll-snap-type:none}
@@ -157,7 +167,7 @@ h2{font-family:var(--font-base);font-weight:700;font-size:clamp(30px,5vw,48px);l
 #contact{min-height:100vh}
 #contact .ct{padding-top:120px;padding-bottom:60px;max-width:760px}
 #contact .lead{max-width:42ch;margin-top:12px;color:var(--muted)}
-.ct-kop{font-family:var(--font-base);font-weight:700;font-size:clamp(20px,2.4vw,26px);line-height:1.2;margin:clamp(40px,6vh,64px) 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+.ct-kop{font-family:var(--font-base);font-weight:700;font-size:clamp(20px,2.4vw,26px);line-height:1.2;margin:clamp(40px,6vh,64px) 0 14px}
 .ct-tekst{font-size:clamp(17px,1.6vw,19px);line-height:1.5}
 .ct-tekst a{color:var(--ink)}
 .kaart{aspect-ratio:16/10;overflow:hidden;background:var(--line)}
@@ -167,7 +177,7 @@ h2{font-family:var(--font-base);font-weight:700;font-size:clamp(30px,5vw,48px);l
 .groep{margin:0}
 .groep img{display:block;width:100%;height:auto}
 .groep figcaption{margin-top:10px;font-size:13px;color:var(--muted)}
-footer{padding:30px 0;border-top:1px solid var(--line);margin-top:40px;font-size:13px;color:var(--muted)}
+footer{padding:30px 0;margin-top:40px;font-size:13px;color:var(--muted)}
 
 
 
@@ -288,8 +298,7 @@ nav{transition:opacity .5s ease .15s}
 
 <section id="contact" class="page">
   <div class="wrap ct">
-    <p class="eyebrow">Langskomen &amp; aanmelden</p>
-    <h2 style="margin-top:12px">Contact</h2>
+    <h2>Contact</h2>
     <p class="lead">Vragen of interesse om lid te worden? Je vindt ons in de watertoren.</p>
 
     <h3 class="ct-kop">Adres</h3>
@@ -298,12 +307,8 @@ nav{transition:opacity .5s ease .15s}
     <h3 class="ct-kop">E-mail</h3>
     <p class="ct-tekst"><a href="mailto:info@utopia-rotterdam.nl">info@utopia-rotterdam.nl</a></p>
 
-    <h3 class="ct-kop">Route</h3>
-    <div class="kaart"><iframe src="https://maps.google.com/maps?q=Watertorenweg%20180%2C%203063%20HA%20Rotterdam&amp;z=16&amp;output=embed" title="Kaart: Watertorenweg 180, Rotterdam" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-    <p class="kaart-link"><a href="https://www.google.com/maps/search/?api=1&amp;query=Watertorenweg%20180%2C%203063%20HA%20Rotterdam" target="_blank" rel="noopener">Open in Google Maps</a></p>
-
     <h3 class="ct-kop">De leden</h3>
-    <figure class="groep"><img src="media/site/groep.jpg" alt="De leden van Utopia voor de deur van de watertoren" loading="lazy" decoding="async"><figcaption>De leden van Utopia voor de deur van de watertoren.</figcaption></figure>
+    <figure class="groep"><img src="media/site/groep.jpg" alt="De leden van Utopia voor de deur van de watertoren" loading="lazy" decoding="async"></figure>
 
     <footer>CV Utopia © <span id="jaar">2026</span> — Watertorenweg 180, 3063 HA Rotterdam</footer>
   </div>
@@ -360,7 +365,7 @@ function tnLidLink(text,lid){
 function tnItem(o){
   const yr = o.y ? ` <span class="yr">${o.y}</span>` : "";
   const tt = tnLidLink(o.t, o.lid), dd = tnLidLink(o.d, o.lid);
-  return `<div class="tn-item">${media(o.imgs)}<div class="tn-text"><h4>${tt}${yr}</h4><p>${dd}</p></div></div>`;
+  return `<div class="tn-item"><div class="tn-kaart${(o.imgs&&o.imgs.length>1)?' multi':''}">${media(o.imgs)}<div class="tn-text"><h4>${tt}${yr}</h4><p>${dd}</p></div></div></div>`;
 }
 document.getElementById("tnListNu").innerHTML = NU.map(tnItem).join("");
 document.getElementById("tnListToen").innerHTML = TOEN.map(tnItem).join("");
@@ -447,6 +452,8 @@ function maakNamen(container,lijst){
   });
 }
 /* dynamische water-hover: naam 2x groter, de rest (namen en kommas) wijkt vloeiend opzij zonder te overlappen */
+/* Leden zonder portretfoto: bij hover geen foto tonen */
+const GEEN_HOVERFOTO=["Stijn Belonje","Stephan Götz","Lysander Klinkenberg","Victor Mani","Margreeth Muller","Chiel van der Stelt","Hans van den Tol","Richard Toonen","Walter Vincent"];
 const ledenPeek=document.createElement("img");
 ledenPeek.className="leden-peek"; ledenPeek.alt="";
 document.body.appendChild(ledenPeek);
@@ -466,7 +473,7 @@ function waterHover(container){
     const a=e.target.closest&&e.target.closest(".leden-naam"); if(!a) return;
     if(peekOk){
       const lid=a._lid;
-      if(lid&&lid.imgs&&lid.imgs[0]){ ledenPeek.src=lid.imgs[0]; ledenPeek.classList.add("show"); peekMove(e); }
+      if(lid&&lid.imgs&&lid.imgs[0]&&GEEN_HOVERFOTO.indexOf(lid.n)<0){ ledenPeek.src=lid.imgs[0]; ledenPeek.classList.add("show"); peekMove(e); }
       else peekHide();
     }
     const hi=kids.indexOf(a);
@@ -676,4 +683,15 @@ document.querySelectorAll(".tn-colscroll").forEach(function(col){
   toonScherm("toennu");
 })();
 window.addEventListener("load",tnReset);
+</script>
+<script>
+/* Hovertekst: groot, maar krimpt mee als een lange tekst niet in de foto past */
+(function(){
+  function fit(f){ f.style.fontSize=""; var s=parseFloat(getComputedStyle(f).fontSize); while(f.scrollHeight>f.clientHeight+1&&s>13){ s-=1; f.style.fontSize=s+"px"; } }
+  function fitAll(){ document.querySelectorAll(".tn-fig figcaption").forEach(fit); }
+  var t; function later(){ clearTimeout(t); t=setTimeout(fitAll,120); }
+  window.addEventListener("load",later); window.addEventListener("resize",later);
+  document.addEventListener("load",function(e){ if(e.target&&e.target.closest&&e.target.closest(".tn-fig")) later(); },true);
+  new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
+})();
 </script>
