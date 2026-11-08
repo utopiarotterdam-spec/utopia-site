@@ -155,26 +155,25 @@ h2{font-family:var(--font-base);font-weight:700;font-size:clamp(30px,5vw,48px);l
 
 /* CONTACT */
 #contact{min-height:100vh}
-#contact .ct{padding-top:120px;padding-bottom:60px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+#contact .ct{padding-top:120px;padding-bottom:60px;max-width:760px}
 #contact .lead{max-width:42ch;margin-top:12px;color:var(--muted)}
-.dl{margin-top:30px}
-.dl .row{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.dl dt{font-size:13px;color:var(--muted)}
-.dl dd a{color:var(--ink)}
-.kaart{margin-top:30px;aspect-ratio:4/3;overflow:hidden;background:var(--line)}
+.ct-kop{font-family:var(--font-base);font-weight:700;font-size:clamp(20px,2.4vw,26px);line-height:1.2;margin:clamp(40px,6vh,64px) 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+.ct-tekst{font-size:clamp(17px,1.6vw,19px);line-height:1.5}
+.ct-tekst a{color:var(--ink)}
+.kaart{aspect-ratio:16/10;overflow:hidden;background:var(--line)}
 .kaart iframe{display:block;width:100%;height:100%;border:0;filter:grayscale(.9)}
 .kaart-link{margin-top:12px;font-size:14px}
 .kaart-link a{color:var(--ink)}
-.groep{position:relative;margin:0;box-shadow:0 5px 18px rgba(0,0,0,.14)}
+.groep{margin:0}
 .groep img{display:block;width:100%;height:auto}
-.groep figcaption{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:clamp(40px,6vw,96px);letter-spacing:-.04em;line-height:1;text-shadow:0 2px 24px rgba(0,0,0,.35);pointer-events:none}
+.groep figcaption{margin-top:10px;font-size:13px;color:var(--muted)}
 footer{padding:30px 0;border-top:1px solid var(--line);margin-top:40px;font-size:13px;color:var(--muted)}
 
 
 
 
 @media(max-width:860px){
-  #contact .ct{grid-template-columns:1fr;gap:30px;padding-top:104px}
+  #contact .ct{padding-top:104px}
   .modal{grid-template-columns:1fr}
 }
 /* ===== STARTSCHERM (poster) — scroll omlaag om de site in te floepen, scroll omhoog voor de poster ===== */
@@ -289,21 +288,24 @@ nav{transition:opacity .5s ease .15s}
 
 <section id="contact" class="page">
   <div class="wrap ct">
-    <div>
-      <p class="eyebrow">Langskomen &amp; aanmelden</p>
-      <h2 style="margin-top:12px">Contact</h2>
-      <p class="lead">Vragen of interesse om lid te worden? Je vindt ons in de watertoren.</p>
-      <dl class="dl">
-        <div class="row"><dt>Adres</dt><dd>Watertorenweg 180<br>3063 HA Rotterdam</dd></div>
-        <div class="row"><dt>E-mail</dt><dd><a href="mailto:info@utopia-rotterdam.nl">info@utopia-rotterdam.nl</a></dd></div>
-      </dl>
-      <div class="kaart"><iframe src="https://maps.google.com/maps?q=Watertorenweg%20180%2C%203063%20HA%20Rotterdam&amp;z=16&amp;output=embed" title="Kaart: Watertorenweg 180, Rotterdam" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-      <p class="kaart-link"><a href="https://www.google.com/maps/search/?api=1&amp;query=Watertorenweg%20180%2C%203063%20HA%20Rotterdam" target="_blank" rel="noopener">Open in Google Maps</a></p>
-    </div>
-    <div>
-      <figure class="groep"><img src="media/site/groep.jpg" alt="De leden van Utopia voor de deur van de watertoren" loading="lazy" decoding="async"><figcaption>Utopia!</figcaption></figure>
-      <footer>CV Utopia © <span id="jaar">2026</span> — Watertorenweg 180, 3063 HA Rotterdam</footer>
-    </div>
+    <p class="eyebrow">Langskomen &amp; aanmelden</p>
+    <h2 style="margin-top:12px">Contact</h2>
+    <p class="lead">Vragen of interesse om lid te worden? Je vindt ons in de watertoren.</p>
+
+    <h3 class="ct-kop">Adres</h3>
+    <p class="ct-tekst">Watertorenweg 180<br>3063 HA Rotterdam</p>
+
+    <h3 class="ct-kop">E-mail</h3>
+    <p class="ct-tekst"><a href="mailto:info@utopia-rotterdam.nl">info@utopia-rotterdam.nl</a></p>
+
+    <h3 class="ct-kop">Route</h3>
+    <div class="kaart"><iframe src="https://maps.google.com/maps?q=Watertorenweg%20180%2C%203063%20HA%20Rotterdam&amp;z=16&amp;output=embed" title="Kaart: Watertorenweg 180, Rotterdam" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <p class="kaart-link"><a href="https://www.google.com/maps/search/?api=1&amp;query=Watertorenweg%20180%2C%203063%20HA%20Rotterdam" target="_blank" rel="noopener">Open in Google Maps</a></p>
+
+    <h3 class="ct-kop">De leden</h3>
+    <figure class="groep"><img src="media/site/groep.jpg" alt="De leden van Utopia voor de deur van de watertoren" loading="lazy" decoding="async"><figcaption>De leden van Utopia voor de deur van de watertoren.</figcaption></figure>
+
+    <footer>CV Utopia © <span id="jaar">2026</span> — Watertorenweg 180, 3063 HA Rotterdam</footer>
   </div>
 </section>
 
