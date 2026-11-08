@@ -97,3 +97,6 @@ content:
             label: "Foto's"
             type: image
             list: true
+          - name: geenhover
+            label: "Geen foto tonen bij aanwijzen op de ledenpagina (aanvinken als de eerste foto geen portret is)"
+            type: boolean

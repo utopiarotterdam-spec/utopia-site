@@ -452,8 +452,6 @@ function maakNamen(container,lijst){
   });
 }
 /* dynamische water-hover: naam 2x groter, de rest (namen en kommas) wijkt vloeiend opzij zonder te overlappen */
-/* Leden zonder portretfoto: bij hover geen foto tonen */
-const GEEN_HOVERFOTO=["Stijn Belonje","Stephan Götz","Lysander Klinkenberg","Victor Mani","Margreeth Muller","Chiel van der Stelt","Hans van den Tol","Richard Toonen","Walter Vincent"];
 const ledenPeek=document.createElement("img");
 ledenPeek.className="leden-peek"; ledenPeek.alt="";
 document.body.appendChild(ledenPeek);
@@ -473,7 +471,7 @@ function waterHover(container){
     const a=e.target.closest&&e.target.closest(".leden-naam"); if(!a) return;
     if(peekOk){
       const lid=a._lid;
-      if(lid&&lid.imgs&&lid.imgs[0]&&GEEN_HOVERFOTO.indexOf(lid.n)<0){ ledenPeek.src=lid.imgs[0]; ledenPeek.classList.add("show"); peekMove(e); }
+      if(lid&&lid.imgs&&lid.imgs[0]&&!lid.geenhover){ ledenPeek.src=lid.imgs[0]; ledenPeek.classList.add("show"); peekMove(e); }
       else peekHide();
     }
     const hi=kids.indexOf(a);
