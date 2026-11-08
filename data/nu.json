@@ -1,6 +1,18 @@
 {
   "items": [
     {
+      "t": "Adriaan solo in Rotown",
+      "y": "nov 2026",
+      "lid": "Adriaan Persons",
+      "d": "Adriaan speelt zijn solo-act in Rotown.",
+      "imgs": [
+        {
+          "s": "media/nu/adriaan-solo-in-rotown.jpg",
+          "c": "Adriaan speelt zijn solo-act in Rotown."
+        }
+      ]
+    },
+    {
       "t": "GRAW",
       "y": "19 en 20 september 2026",
       "d": "Ook dit jaar doet Utopia weer mee met GRAW, op zaterdag 19 en zondag 20 september!",
@@ -8,6 +20,18 @@
         {
           "s": "media/250920-BC-GRAW-Zaterdag-LOWRE-113-1-320x0-c-default-1.jpg",
           "c": "Ook dit jaar doet Utopia weer mee met GRAW, kom ons bezoeken op de 19-20 september. Met oa. live muziek, exposities, wandelroute door Utopia, Tosti Club en een drankje in Café TomTom."
+        }
+      ]
+    },
+    {
+      "t": "Rosalie start keramiekworkshops in Hal 1",
+      "y": "aug 2026",
+      "lid": "Rosalie Wammes",
+      "d": "Rosalie organiseert vanaf nu keramiekworkshops in Hal 1 met Studio Fantastica: walk-in ceramic classes voor iedereen. De Clay Club opende op woensdag 5 augustus.",
+      "imgs": [
+        {
+          "s": "media/nu/studio-fantastica-clay-club.jpg",
+          "c": "Opening Clay Club, woensdag 5 augustus. Meer info: studio-fantastica.com"
         }
       ]
     },
@@ -42,6 +66,18 @@
       ]
     },
     {
+      "t": "Jelle bij de VPRO",
+      "y": "mei 2026",
+      "lid": "Jelle Feringa",
+      "d": "Jelle was te zien in het VPRO-programma De wereld van Dutch Design, in de aflevering met als thema grondstoffen.",
+      "imgs": [
+        {
+          "s": "media/nu/jelle-bij-de-vpro.jpg",
+          "c": "Jelle in een uitzending van de VPRO (NPO)."
+        }
+      ]
+    },
+    {
       "t": "Klusdagen bij Utopia",
       "y": "2026",
       "d": "Utopia is do-it-yourself: samen werken we eraan om Utopia mooi te houden.",
@@ -57,30 +93,6 @@
         {
           "s": "media/nu/klusdagen-4.jpg",
           "c": "Adriaan en Maud knappen samen de deuren op"
-        }
-      ]
-    },
-    {
-      "t": "Adriaan solo in Rotown",
-      "y": "nov 2026",
-      "lid": "Adriaan Persons",
-      "d": "Adriaan speelt zijn solo-act in Rotown.",
-      "imgs": [
-        {
-          "s": "media/nu/adriaan-solo-in-rotown.jpg",
-          "c": "Adriaan speelt zijn solo-act in Rotown."
-        }
-      ]
-    },
-    {
-      "t": "Jelle bij de VPRO",
-      "y": "mei 2026",
-      "lid": "Jelle Feringa",
-      "d": "Jelle is te zien in een uitzending van de VPRO.",
-      "imgs": [
-        {
-          "s": "media/nu/jelle-bij-de-vpro.jpg",
-          "c": "Jelle in een uitzending van de VPRO (NPO)."
         }
       ]
     },

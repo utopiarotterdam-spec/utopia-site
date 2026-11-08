@@ -367,6 +367,17 @@ function tnItem(o){
   const tt = tnLidLink(o.t, o.lid), dd = tnLidLink(o.d, o.lid);
   return `<div class="tn-item"><div class="tn-kaart${(o.imgs&&o.imgs.length>1)?' multi':''}">${media(o.imgs)}<div class="tn-text"><h4>${tt}${yr}</h4><p>${dd}</p></div></div></div>`;
 }
+/* Nu-tijdlijn altijd chronologisch: nieuwste bovenaan, op basis van het datumveld ('nov 2026', 'Zomer 2026', '19 september 2026', '2025' ...) */
+function datumSleutel(y){
+  const s=String(y||"").toLowerCase();
+  const jm=s.match(/(\d{4})/); const jaar=jm?+jm[1]:0;
+  const MAAND={jan:1,feb:2,mrt:3,maa:3,mar:3,apr:4,mei:5,may:5,jun:6,jul:7,aug:8,sep:9,okt:10,oct:10,nov:11,dec:12,lente:4,voorjaar:4,zomer:7,herfst:10,najaar:10,winter:12};
+  let maand=0;
+  (s.match(/[a-z]+/g)||[]).some(function(w){ return Object.keys(MAAND).some(function(k){ if(w.indexOf(k)===0){ maand=MAAND[k]; return true; } return false; }); });
+  const dm=s.match(/^\s*(\d{1,2})\b/); const dag=(dm&&maand)?+dm[1]:0;
+  return jaar*10000+maand*100+dag;
+}
+NU.sort(function(a,b){ return datumSleutel(b.y)-datumSleutel(a.y); });
 document.getElementById("tnListNu").innerHTML = NU.map(tnItem).join("");
 document.getElementById("tnListToen").innerHTML = TOEN.map(tnItem).join("");
 document.addEventListener("click",function(e){
