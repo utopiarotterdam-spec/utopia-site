@@ -24,6 +24,7 @@ content:
           - name: lid
             label: "Gekoppeld lid (exact dezelfde naam als op de ledenpagina)"
             type: string
+            list: true
           - name: d
             label: "Beschrijving"
             type: text
