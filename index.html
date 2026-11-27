@@ -49,7 +49,9 @@ body{font-family:var(--font-base);color:var(--ink);background:var(--bg);line-hei
 .leden-flow.bestuur{padding-bottom:clamp(28px,6vh,60px)}
 .leden-naam{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:rgba(17,17,17,.32);cursor:pointer;display:inline-block;position:relative;transform-origin:center;transition:transform .28s cubic-bezier(.22,1,.36,1),color .2s ease}
 .leden-naam:hover{color:var(--groen);text-decoration-color:var(--groen)}
-.leden-komma{font-weight:700;color:var(--ink);display:inline-block;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.leden-komma{font-weight:700;color:var(--ink);display:inline-block;white-space:pre;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.leden-groep{display:inline-block;white-space:nowrap;position:relative;transform-origin:center;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.leden-functie{font-weight:400;font-size:.55em;color:var(--muted);margin-left:.45em}
 .leden-peek{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:min(260px,32vw);height:auto;box-shadow:0 6px 24px rgba(0,0,0,.22);opacity:0;transform:scale(.94);transition:opacity .18s ease,transform .18s ease;will-change:left,top}
 .leden-peek.show{opacity:1;transform:scale(1)}
 /* MODAL PHOTOS */
@@ -461,24 +463,38 @@ function tnReset(){tnPager.scrollLeft=0;tnUpdate();tnCounterInit();}
 const colNu=document.querySelector('#slideNu .tn-colscroll');
 const colToen=document.querySelector('#slideToen .tn-colscroll');
 function tnDesktop(){return window.innerWidth>=1000;}
-function tnCounterInit(){ if(tnDesktop()){ colNu.scrollTop=0; colToen.scrollTop=0; } }
+/* desktop: beide kolommen lopen naar verhouding van hun lengte mee,
+   zodat ze tegelijk bovenaan beginnen en tegelijk onderaan eindigen */
+let tnVoortgang=0;   // 0 = bovenaan, 1 = onderaan
+function tnMaxNu(){ return Math.max(0,colNu.scrollHeight-colNu.clientHeight); }
+function tnMaxToen(){ return Math.max(0,colToen.scrollHeight-colToen.clientHeight); }
+function tnZetVoortgang(){ colNu.scrollTop=tnVoortgang*tnMaxNu(); colToen.scrollTop=tnVoortgang*tnMaxToen(); }
+function tnCounterInit(){ if(tnDesktop()){ tnVoortgang=0; tnZetVoortgang(); } }
 tnPager.addEventListener('wheel',function(e){
   if(!tnDesktop()) return;
   if(ssActive) return;
-  if(e.deltaY<0 && colToen.scrollTop<=1 && colNu.scrollTop<=1){
+  if(e.deltaY<0 && tnVoortgang<=0){
     e.preventDefault(); ssIn(); return;
   }
   e.preventDefault();
-  colNu.scrollTop   += e.deltaY;
-  colToen.scrollTop += e.deltaY;
+  const lang=Math.max(tnMaxNu(),tnMaxToen())||1;   // de langste kolom bepaalt de snelheid
+  tnVoortgang=Math.min(1,Math.max(0,tnVoortgang+e.deltaY/lang));
+  tnZetVoortgang();
 },{passive:false});
 
-function maakNamen(container,lijst){
+function maakNamen(container,lijst,functies){
   lijst.forEach(function(m,i){
     const a=document.createElement("a");
     a.href="#"; a.className="leden-naam"; a.textContent=m.n; a._lid=m;
     a.addEventListener("click",function(e){e.preventDefault();openLid(m);});
-    container.appendChild(a);
+    if(functies&&functies[m.n]){
+      // naam en functie samen in één groep, zodat ze niet over twee regels uiteenvallen
+      const g=document.createElement("span"); g.className="leden-groep";
+      const f=document.createElement("span"); f.className="leden-functie"; f.textContent=functies[m.n];
+      g.appendChild(a); g.appendChild(f); container.appendChild(g);
+    } else {
+      container.appendChild(a);
+    }
     if(i<lijst.length-1){
       const c=document.createElement("span");
       c.className="leden-komma"; c.textContent=", ";
@@ -509,8 +525,9 @@ function waterHover(container){
       if(lid&&lid.imgs&&lid.imgs[0]&&!lid.geenhover){ ledenPeek.src=lid.imgs[0]; ledenPeek.classList.add("show"); peekMove(e); }
       else peekHide();
     }
-    const hi=kids.indexOf(a);
-    const shift=a.offsetWidth/2+8;
+    const item=a.closest(".leden-groep")||a;   // bij bestuursleden beweegt de naam samen met de functie
+    const hi=kids.indexOf(item);
+    const shift=item.offsetWidth/2+8;
     kids.forEach(function(n,i){
       if(i===hi){ n.style.transform="scale(2)"; n.style.zIndex="5"; }
       else if(i<hi){ n.style.transform="translateX(-"+shift+"px)"; n.style.zIndex=""; }
@@ -521,11 +538,18 @@ function waterHover(container){
   if(peekOk) container.addEventListener("mousemove",peekMove);
   container.addEventListener("click",peekHide);
 }
-const BESTUUR_NAMEN=["Betty van den Boogert","Tineke Werlemann","Walter Vincent","Stijn Belonje"];
-const bestuurLeden=BESTUUR_NAMEN.map(function(nm){return LEDEN.find(function(m){return m.n===nm;});}).filter(Boolean);
+/* ===== BESTUUR — HIER AANPASSEN =====
+   Naam precies zoals op de ledenpagina, met de functie erachter. De volgorde hier is de volgorde op de site. */
+const BESTUUR={
+  "Tineke Werlemann":"voorzitter",
+  "Walter Vincent":"secretaris",
+  "Betty van den Boogert":"penningmeester",
+  "Stijn Belonje":"aspirant-bestuurslid"
+};
+const bestuurLeden=Object.keys(BESTUUR).map(function(nm){return LEDEN.find(function(m){return m.n===nm;});}).filter(Boolean);
 const bestuurGrid=document.getElementById("bestuurGrid");
 const ledenGrid=document.getElementById("ledenGrid");
-maakNamen(bestuurGrid,bestuurLeden);
+maakNamen(bestuurGrid,bestuurLeden,BESTUUR);
 maakNamen(ledenGrid,LEDEN);
 waterHover(bestuurGrid);
 waterHover(ledenGrid);
