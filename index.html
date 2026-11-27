@@ -521,7 +521,7 @@ function waterHover(container){
   if(peekOk) container.addEventListener("mousemove",peekMove);
   container.addEventListener("click",peekHide);
 }
-const BESTUUR_NAMEN=["Betty van den Boogert","Tineke Werlemann","Walter Vincent"];
+const BESTUUR_NAMEN=["Betty van den Boogert","Tineke Werlemann","Walter Vincent","Stijn Belonje"];
 const bestuurLeden=BESTUUR_NAMEN.map(function(nm){return LEDEN.find(function(m){return m.n===nm;});}).filter(Boolean);
 const bestuurGrid=document.getElementById("bestuurGrid");
 const ledenGrid=document.getElementById("ledenGrid");
