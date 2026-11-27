@@ -13,7 +13,7 @@
 <meta property="og:locale" content="nl_NL">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -22,6 +22,9 @@
      --font-tijdlijn: KOPPEN, JAARTAL en ONDERSCHRIFT in de tijdlijn */
   --font-base:     "Inter", Helvetica, Arial, sans-serif;
   --font-tijdlijn: "PP Editorial New", "Fraunces", Georgia, "Times New Roman", serif;
+  /* de woorden NU en TOEN boven de tijdlijn */
+  --font-label-nu:   var(--font-base);                       /* Inter Bold, zelfde als het logo */
+  --font-label-toen: "Instrument Serif", Georgia, serif;     /* cursief */
 
   --bg:#ffffff; --ink:#111111; --muted:#777777; --line:#e6e6e6; --ph:#f3f3f3;
   --groen:#74c45a;   /* het groen van de poster / het beginvlak */
@@ -79,8 +82,8 @@ h2{font-family:var(--font-base);font-weight:700;font-size:clamp(30px,5vw,48px);l
 .tn-label{background:transparent}
 .tn-colscroll{background-image:none !important}
 .tn-label{flex:none;display:flex;align-items:center;justify-content:center;padding:clamp(104px,13vh,124px) 22px 10px}
-.tn-label span{white-space:nowrap;font-family:var(--font-base);font-weight:700;text-transform:uppercase;font-size:clamp(34px,5.46vw,60px);letter-spacing:.02em;color:var(--ink);line-height:1}
-#slideToen .tn-label span{font-style:italic}
+.tn-label span{white-space:nowrap;font-family:var(--font-label-nu);font-weight:700;text-transform:lowercase;font-size:clamp(40px,6vw,64px);letter-spacing:-.04em;color:var(--ink);line-height:1}
+#slideToen .tn-label span{font-family:var(--font-label-toen);font-weight:400;font-style:italic;font-size:clamp(48px,7.3vw,78px);letter-spacing:-.02em}
 .tn-colscroll{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background-image:radial-gradient(circle, rgba(17,17,17,.13) 1.5px, transparent 1.6px);background-size:30px 30px;background-position:center top}
 .tn-colscroll::-webkit-scrollbar{display:none}
 #slideNu{scroll-snap-align:start}
@@ -100,8 +103,8 @@ h2{font-family:var(--font-base);font-weight:700;font-size:clamp(30px,5vw,48px);l
 .tn-kaart.multi{background:none;box-shadow:none}
 .tn-kaart.multi .tn-media{margin-bottom:14px}
 .tn-kaart.multi .tn-text{box-shadow:0 3px 14px rgba(0,0,0,.14)}
-.tn-lidlink{color:inherit;text-decoration:none;cursor:pointer}
-.tn-lidlink:hover{color:var(--groen)}
+.tn-lidlink,.tn-text a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(17,17,17,.4);cursor:pointer}
+.tn-lidlink:hover,.tn-text a:hover{color:var(--groen);text-decoration-color:var(--groen)}
 .tn-media{margin-bottom:14px}
 .tn-fig{position:relative;display:block;width:100%;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.14)}
 .tn-fig img{display:block;width:100%;height:auto;opacity:0}
@@ -134,7 +137,9 @@ h2{font-family:var(--font-base);font-weight:700;font-size:clamp(30px,5vw,48px);l
 .tn-arrow-inner{display:inline-block;white-space:nowrap;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:14px 10px;transform:rotate(-90deg)}
 .tn-arrow svg{display:none}
 .tn-arrow.left{left:10px}
-.tn-arrow.right{right:10px;font-style:italic}
+.tn-arrow.left .tn-arrow-inner{font-family:var(--font-label-nu);font-weight:700;text-transform:lowercase;letter-spacing:-.03em}
+.tn-arrow.right{right:10px}
+.tn-arrow.right .tn-arrow-inner{font-family:var(--font-label-toen);font-style:italic;text-transform:lowercase;letter-spacing:0;font-size:1.15em}
 @keyframes tn-nudge{0%,100%{transform:translate(0,-50%)}50%{transform:translate(5px,-50%)}}
 @keyframes tn-nudge-l{0%,100%{transform:translate(0,-50%)}50%{transform:translate(-5px,-50%)}}
 .tn-arrow.right{animation:tn-nudge 1.7s ease-in-out infinite}
@@ -355,16 +360,35 @@ function media(imgs){
   if(imgs.length===1) return `<div class="tn-media single">${fig(imgs[0])}</div>`;
   return `<div class="tn-media stack">${imgs.map(fig).join("")}</div>`;
 }
-function tnLidLink(text,lid){
-  if(!lid||!text) return text;
-  const first=lid.split(" ")[0];
+const LID_LINK_SKIP=["weelderotterdam.nl"];   // domeinen die NIET klikbaar worden
+/* "lid" mag één naam zijn of een lijst met namen (meerdere leden per post) */
+function lidNamen(o){
+  if(Array.isArray(o.lid)) return o.lid.filter(Boolean);
+  return o.lid ? [o.lid] : [];
+}
+/* Maakt in een tekst de namen van de gekoppelde leden klikbaar (volledige naam of voornaam)
+   en zet webadressen om in klikbare links. */
+function tnLidLink(text,lids){
+  if(!text) return text;
   const esc=function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");};
-  const re=new RegExp("("+esc(lid)+"|\\b"+esc(first)+"\\b)","g");
-  return text.replace(re,function(m){return '<a href="#" class="tn-lidlink" data-lid="'+lid+'">'+m+'</a>';});
+  const naarLid={}, alt=[];
+  lids.forEach(function(lid){ naarLid[lid]=lid; alt.push(esc(lid)); });
+  lids.forEach(function(lid){ const v=lid.split(" ")[0]; if(!(v in naarLid)){ naarLid[v]=lid; alt.push("\\b"+esc(v)+"\\b"); } });
+  let html=lidLinkify(text);
+  if(!alt.length) return html;
+  const re=new RegExp("("+alt.join("|")+")","g");
+  // alleen in gewone tekst vervangen, niet binnen een bestaande link
+  let inLink=0;
+  return html.split(/(<[^>]+>)/).map(function(deel){
+    if(deel.charAt(0)==="<"){ if(/^<a\b/i.test(deel)) inLink++; else if(/^<\/a>/i.test(deel)) inLink--; return deel; }
+    if(inLink>0) return deel;
+    return deel.replace(re,function(m){const lid=naarLid[m]; return '<a href="#" class="tn-lidlink" data-lid="'+lid+'">'+m+'</a>';});
+  }).join("");
 }
 function tnItem(o){
   const yr = o.y ? ` <span class="yr">${o.y}</span>` : "";
-  const tt = tnLidLink(o.t, o.lid), dd = tnLidLink(o.d, o.lid);
+  const lids = lidNamen(o);
+  const tt = tnLidLink(o.t, lids), dd = tnLidLink(o.d, lids);
   return `<div class="tn-item"><div class="tn-kaart${(o.imgs&&o.imgs.length>1)?' multi':''}">${media(o.imgs)}<div class="tn-text"><h4>${tt}${yr}</h4><p>${dd}</p></div></div></div>`;
 }
 /* Nu-tijdlijn altijd chronologisch: nieuwste bovenaan, op basis van het datumveld ('nov 2026', 'Zomer 2026', '19 september 2026', '2025' ...) */
@@ -433,19 +457,19 @@ tnNext.addEventListener("click",()=>tnPager.scrollTo({left:tnMax(),behavior:"smo
 tnPrev.addEventListener("click",()=>tnPager.scrollTo({left:0,behavior:"smooth"}));
 function tnReset(){tnPager.scrollLeft=0;tnUpdate();tnCounterInit();}
 
-/* desktop: tegengestelde scroll \u2014 omlaag scrollen = links omhoog, rechts omlaag */
+/* desktop: beide kolommen scrollen mee van boven naar beneden */
 const colNu=document.querySelector('#slideNu .tn-colscroll');
 const colToen=document.querySelector('#slideToen .tn-colscroll');
 function tnDesktop(){return window.innerWidth>=1000;}
-function tnCounterInit(){ if(tnDesktop()){ colNu.scrollTop=colNu.scrollHeight; colToen.scrollTop=0; } }
+function tnCounterInit(){ if(tnDesktop()){ colNu.scrollTop=0; colToen.scrollTop=0; } }
 tnPager.addEventListener('wheel',function(e){
   if(!tnDesktop()) return;
   if(ssActive) return;
-  if(e.deltaY<0 && colToen.scrollTop<=1 && colNu.scrollTop>=(colNu.scrollHeight-colNu.clientHeight-1)){
+  if(e.deltaY<0 && colToen.scrollTop<=1 && colNu.scrollTop<=1){
     e.preventDefault(); ssIn(); return;
   }
   e.preventDefault();
-  colNu.scrollTop  -= e.deltaY;
+  colNu.scrollTop   += e.deltaY;
   colToen.scrollTop += e.deltaY;
 },{passive:false});
 
@@ -506,7 +530,6 @@ maakNamen(ledenGrid,LEDEN);
 waterHover(bestuurGrid);
 waterHover(ledenGrid);
 const overlay=document.getElementById("overlay");
-const LID_LINK_SKIP=["weelderotterdam.nl"];
 function lidLinkify(s){
   const re=/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|((?:https?:\/\/|www\.)[^\s<]+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:nl|com|org|net|eu|be)\b(?:\/[^\s<]*)?)/gi;
   return s.replace(re,function(match,email,url){

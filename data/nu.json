@@ -3,12 +3,36 @@
     {
       "t": "Adriaan solo in Rotown",
       "y": "nov 2026",
-      "lid": "Adriaan Persons",
+      "lid": [
+        "Adriaan Persons"
+      ],
       "d": "Adriaan speelt zijn solo-act in Rotown.",
       "imgs": [
         {
           "s": "media/nu/adriaan-solo-in-rotown.jpg",
           "c": "Adriaan speelt zijn solo-act in Rotown."
+        }
+      ]
+    },
+    {
+      "t": "Gijs van der Wilt lid van Utopia",
+      "y": "2026",
+      "lid": [
+        "Gijs van der Wilt"
+      ],
+      "d": "Gijs van der Wilt is lid geworden van Utopia. Zijn eerste wapenfeit vanuit Utopia: een paviljoen op een festival in Zeeland. De stalen onderdelen gingen bij de watertoren op de vrachtwagen en werden in Zeeland opgebouwd.",
+      "imgs": [
+        {
+          "s": "media/nu/gijs-paviljoen-zeeland-1.jpg",
+          "c": "Het paviljoen in opbouw op het festivalterrein in Zeeland."
+        },
+        {
+          "s": "media/nu/gijs-paviljoen-zeeland-2.jpg",
+          "c": "Een onderdeel van het paviljoen gaat bij de watertoren de lucht in."
+        },
+        {
+          "s": "media/nu/gijs-paviljoen-zeeland-3.jpg",
+          "c": "Gijs laadt de stalen elementen van het paviljoen in bij Utopia."
         }
       ]
     },
@@ -19,15 +43,17 @@
       "imgs": [
         {
           "s": "media/250920-BC-GRAW-Zaterdag-LOWRE-113-1-320x0-c-default-1.jpg",
-          "c": "Ook dit jaar doet Utopia weer mee met GRAW, kom ons bezoeken op de 19-20 september. Met oa. live muziek, exposities, wandelroute door Utopia, Tosti Club en een drankje in Café TomTom."
+          "c": "GRAW 2025 in Hal 1, met werk van Stijn en een jukebox van Cor."
         }
       ]
     },
     {
       "t": "Rosalie start keramiekworkshops in Hal 1",
       "y": "aug 2026",
-      "lid": "Rosalie Wammes",
-      "d": "Rosalie organiseert vanaf nu keramiekworkshops in Hal 1 met Studio Fantastica: walk-in ceramic classes voor iedereen. De Clay Club opende op woensdag 5 augustus.",
+      "lid": [
+        "Rosalie Wammes"
+      ],
+      "d": "Rosalie organiseert vanaf nu keramiekworkshops in Hal 1 met Studio Fantastica: walk-in ceramic classes voor iedereen. De Clay Club opende op woensdag 5 augustus. Meer info: studio-fantastica.com",
       "imgs": [
         {
           "s": "media/nu/studio-fantastica-clay-club.jpg",
@@ -36,7 +62,7 @@
       ]
     },
     {
-      "t": "De Watertoren in INSIDE Rotterdam",
+      "t": "Over Utopia in INSIDE Rotterdam",
       "y": "Zomer 2026",
       "d": "Over Utopia in het Engelstalige blad INSIDE Rotterdam",
       "imgs": [
@@ -49,7 +75,7 @@
     {
       "t": "Visiedag Utopia",
       "y": "Zomer 2026",
-      "d": "Leden van Utopia bespreken met elkaar de visie: waar staan we en waar gaan we naartoe? Met als centrale thema: hoe ziet Utopia de toekomst voor zich de komende 50 jaar?",
+      "d": "Leden van Utopia bespreken met elkaar de visie: waar staan we en waar gaan we naartoe? Met als centrale thema: hoe ziet Utopia de toekomst voor zich de komende 50 jaar? Een vraag die extra lading krijgt met het oog op 2028: dan bestaat Utopia vijftig jaar als woon-werkvereniging.",
       "imgs": [
         {
           "s": "media/nu/visiedag-utopia-1.jpg",
@@ -68,7 +94,9 @@
     {
       "t": "Jelle bij de VPRO",
       "y": "mei 2026",
-      "lid": "Jelle Feringa",
+      "lid": [
+        "Jelle Feringa"
+      ],
       "d": "Jelle was te zien in het VPRO-programma De wereld van Dutch Design, in de aflevering met als thema grondstoffen.",
       "imgs": [
         {
@@ -99,7 +127,9 @@
     {
       "t": "Lysander Klinkenberg, lid bij Utopia",
       "y": "2026",
-      "lid": "Lysander Klinkenberg",
+      "lid": [
+        "Lysander Klinkenberg"
+      ],
       "d": "Bouwend architect Lysander Klinkenberg sluit zich aan bij Utopia.",
       "imgs": [
         {
@@ -111,7 +141,9 @@
     {
       "t": "Rosalie op de cover van NRC",
       "y": "2026",
-      "lid": "Rosalie Wammes",
+      "lid": [
+        "Rosalie Wammes"
+      ],
       "d": "Werk van Rosalie haalt de voorpagina van NRC.",
       "imgs": [
         {
@@ -123,7 +155,9 @@
     {
       "t": "Kelly op het AFFR",
       "y": "okt 2025",
-      "lid": "Kelly Vincent",
+      "lid": [
+        "Kelly Vincent"
+      ],
       "d": "Kelly organiseert 'Architects of the After Hours' in Lantarenvenster.",
       "imgs": [
         {
@@ -133,10 +167,12 @@
       ]
     },
     {
-      "t": "Marieke's koeien terug in De Esch",
+      "t": "Marieke en Vadim brengen de koeien ‘terug’ in De Esch",
       "y": "juni 2025",
-      "lid": "Marieke van der Meer",
-      "d": "In opdracht van de gemeente maakten Marieke van der Meer en Vadim Gryadov twee nieuwe metalen koeien voor De Esch. Sinds juni 2025 staan ze weer langs het Lage Filterpad.",
+      "lid": [
+        "Marieke van der Meer"
+      ],
+      "d": "Marieke van der Meer en Vadim Gryadov brengen de koeien ‘terug’ in De Esch, met hun eigen koeien: in opdracht van de gemeente maakten ze twee nieuwe metalen koeien. Sinds juni 2025 staan ze langs het Lage Filterpad.",
       "imgs": [
         {
           "s": "media/nu/koeien-de-esch-1.jpg",
@@ -155,7 +191,9 @@
     {
       "t": "Hans' kadeboek in het Fotomuseum",
       "y": "2025",
-      "lid": "Hans van den Tol",
+      "lid": [
+        "Hans van den Tol"
+      ],
       "d": "Hans' kadeboek wordt opgenomen in het Nederlands Fotomuseum.",
       "imgs": [
         {
@@ -167,7 +205,9 @@
     {
       "t": "Hans' giraffe in een boek over Koolhaas",
       "y": "2025",
-      "lid": "Hans Werlemann",
+      "lid": [
+        "Hans Werlemann"
+      ],
       "d": "De giraffe van Hans speelt een rol in 'The House of Dr Koolhaas'.",
       "imgs": [
         {
@@ -179,7 +219,9 @@
     {
       "t": "Maud in het Rijksmuseum van Oudheden",
       "y": "2024",
-      "lid": "Maud Timmermans",
+      "lid": [
+        "Maud Timmermans"
+      ],
       "d": "Keramist Maud Timmermans exposeert van april tot augustus 2024 in het Rijksmuseum van Oudheden in Leiden, met haar project TIMM x Thole.",
       "imgs": [
         {
