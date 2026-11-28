@@ -121,6 +121,20 @@ h2{font-family:var(--font-base);font-weight:700;font-size:clamp(30px,5vw,48px);l
 .tn-reveal.go .tn-revtext{opacity:0}
 .tn-fig figcaption{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-start;text-align:left;background:#39ff14;color:#111;font-family:var(--font-base);font-weight:700;font-size:clamp(24px,3.6vw,34px);line-height:1.15;padding:20px;opacity:0;transition:opacity .25s;overflow:hidden;z-index:4}
 .tn-fig:hover figcaption{opacity:1}
+.tn-fig{cursor:zoom-in}
+/* ===== FOTO VERGROTEN (klik op een foto in de tijdlijn) ===== */
+.fv{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 72px 28px;background-color:rgba(255,255,255,.97);background-image:radial-gradient(circle,rgba(17,17,17,.10) 1.5px,transparent 1.6px);background-size:22px 22px;cursor:zoom-out}
+.fv.on{display:flex}
+.fv img{max-width:100%;max-height:calc(100vh - 170px);object-fit:contain;box-shadow:0 6px 30px rgba(0,0,0,.18);cursor:default;background:#fff}
+.fv-onder{max-width:760px;text-align:center;font-family:var(--font-base);font-size:15px;line-height:1.45;color:var(--ink);cursor:default}
+.fv-teller{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.fv button{position:absolute;background:none;border:none;color:var(--ink);cursor:pointer;font-family:var(--font-base);line-height:1;padding:10px}
+.fv button:hover{color:#2bd10a}
+.fv-dicht{top:12px;right:16px;font-size:34px}
+.fv-vorige,.fv-volgende{top:50%;transform:translateY(-50%);font-size:44px}
+.fv-vorige{left:12px}.fv-volgende{right:12px}
+body.fv-lock{overflow:hidden}
+@media (max-width:700px){.fv{padding:56px 12px 20px}.fv-vorige,.fv-volgende{top:auto;bottom:10px;transform:none;font-size:36px}.fv img{max-height:calc(100vh - 200px)}}
 .tn-media.stack{position:relative}
 .tn-media.stack .tn-fig{width:80%}
 .tn-media.stack .tn-fig:nth-child(1){transform:rotate(-2.5deg)}
@@ -753,5 +767,54 @@ window.addEventListener("load",tnReset);
   window.addEventListener("load",later); window.addEventListener("resize",later);
   document.addEventListener("load",function(e){ if(e.target&&e.target.closest&&e.target.closest(".tn-fig")) later(); },true);
   new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<script>
+/* Foto vergroten: klik op een foto in de tijdlijn. Met de pijlen (of pijltjestoetsen / vegen)
+   blader je door de foto's van dezelfde post; Esc, het kruisje of klikken naast de foto sluit. */
+(function(){
+  var fv=document.createElement("div"); fv.className="fv"; fv.setAttribute("role","dialog"); fv.setAttribute("aria-modal","true"); fv.setAttribute("aria-label","Vergrote foto");
+  fv.innerHTML='<button class="fv-dicht" aria-label="Sluiten">&times;</button><button class="fv-vorige" aria-label="Vorige foto">&lsaquo;</button><img alt=""><div class="fv-onder"><span class="fv-tekst"></span><span class="fv-teller"></span></div><button class="fv-volgende" aria-label="Volgende foto">&rsaquo;</button>';
+  document.body.appendChild(fv);
+  var img=fv.querySelector("img"), tekst=fv.querySelector(".fv-tekst"), teller=fv.querySelector(".fv-teller");
+  var vorige=fv.querySelector(".fv-vorige"), volgende=fv.querySelector(".fv-volgende");
+  var lijst=[], nr=0;
+  function toon(){
+    var f=lijst[nr]; img.src=f.querySelector("img").src;
+    var c=f.querySelector("figcaption"); tekst.innerHTML=c?c.innerHTML:""; img.alt=c?c.textContent:"";
+    var meer=lijst.length>1; vorige.style.display=volgende.style.display=meer?"":"none";
+    teller.textContent=meer?(nr+1)+" / "+lijst.length:"";
+  }
+  function open(fig){
+    var groep=fig.closest(".tn-media");
+    lijst=groep?[].slice.call(groep.querySelectorAll(".tn-fig")):[fig];
+    nr=Math.max(0,lijst.indexOf(fig)); toon();
+    fv.classList.add("on"); document.body.classList.add("fv-lock");
+  }
+  function dicht(){ fv.classList.remove("on"); document.body.classList.remove("fv-lock"); img.removeAttribute("src"); }
+  function stap(d){ if(lijst.length<2) return; nr=(nr+d+lijst.length)%lijst.length; toon(); }
+  document.addEventListener("click",function(e){
+    var fig=e.target.closest&&e.target.closest(".tn-fig");
+    if(!fig||e.target.closest("a")) return;
+    e.preventDefault(); open(fig);
+  });
+  fv.addEventListener("click",function(e){
+    if(e.target===vorige){stap(-1);return;}
+    if(e.target===volgende){stap(1);return;}
+    if(e.target===img||e.target.closest(".fv-onder")) return;
+    dicht();
+  });
+  document.addEventListener("keydown",function(e){
+    if(!fv.classList.contains("on")) return;
+    if(e.key==="Escape"){dicht();}
+    else if(e.key==="ArrowLeft"){stap(-1);}
+    else if(e.key==="ArrowRight"){stap(1);}
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  },true);
+  fv.addEventListener("wheel",function(e){e.preventDefault();},{passive:false});
+  var x0=null;
+  fv.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});
+  fv.addEventListener("touchend",function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) stap(dx<0?1:-1); x0=null; },{passive:true});
 })();
 </script>
