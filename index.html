@@ -5,6 +5,9 @@
 <html lang="nl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="media/site/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="media/site/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="media/site/apple-touch-icon.png">
 <title>Utopia Rotterdam</title>
 <meta name="description" content="Utopia Rotterdam — woon-werkvereniging in de watertoren aan de Watertorenweg. Al meer dan 40 jaar wonen en werken leden hier op het snijvlak van kunst, cultuur en techniek.">
 <meta property="og:title" content="Utopia Rotterdam">
@@ -543,8 +546,8 @@ function waterHover(container){
    Naam precies zoals op de ledenpagina, met de functie erachter. De volgorde hier is de volgorde op de site. */
 const BESTUUR={
   "Tineke Werlemann":"voorzitter",
-  "Walter Vincent":"secretaris",
   "Betty van den Boogert":"penningmeester",
+  "Walter Vincent":"secretaris",
   "Stijn Belonje":"aspirant-bestuurslid"
 };
 const bestuurLeden=Object.keys(BESTUUR).map(function(nm){return LEDEN.find(function(m){return m.n===nm;});}).filter(Boolean);
