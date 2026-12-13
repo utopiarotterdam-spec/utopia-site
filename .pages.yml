@@ -58,6 +58,10 @@ content:
           - name: y
             label: "Jaartal (bijv. '1978' of 'jaren '80')"
             type: string
+          - name: lid
+            label: "Gekoppeld lid (exact dezelfde naam als op de ledenpagina)"
+            type: string
+            list: true
           - name: d
             label: "Beschrijving"
             type: text
