@@ -253,6 +253,41 @@ nav{transition:opacity .5s ease .15s}
 .lid-bio p:last-child{margin:0}
 .lid-bio a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(17,17,17,.4)}
 .lid-bio a:hover{color:var(--groen);text-decoration-color:var(--groen)}
+
+/* ── Wonen & Werken ── */
+#wonen{--groen:#39ff14;--muted:#6b6b6b;font-size:17px;padding-top:80px}
+#wonen h2{text-transform:none}
+#wonen .leden-naam{display:inline;text-decoration-color:currentColor}
+@media(max-width:520px){.menu{flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;max-width:205px}.menu a{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){#wonen *{transition:none!important}}
+#wonen .ww-kop{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end;padding:clamp(16px,4vh,48px) clamp(20px,4vw,48px) 0}
+#wonen .ww-kop h1{font-weight:700;font-size:clamp(38px,6.6vw,84px);line-height:1;letter-spacing:-.04em}
+#wonen .ww-knoppen{display:flex;flex-wrap:wrap;gap:8px}
+#wonen .ww-knoppen button{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px 8px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 16px Inter,Helvetica,Arial,sans-serif;cursor:pointer}
+#wonen .ww-knoppen i{width:22px;height:22px;border:1px solid var(--ink)}
+#wonen .ww-knoppen [data-f=wonen] i{background:var(--groen)}#wonen .ww-knoppen [data-f=werken] i{background:#000}
+#wonen .ww-knoppen button[aria-pressed=true]{background:var(--ink);color:#fff}#wonen .ww-knoppen button[aria-pressed=true] i{border-color:#fff}
+#wonen button:focus-visible,#wonen a:focus-visible,#wonen #wwAxo:focus-visible{outline:3px solid var(--groen);outline-offset:3px}
+#wonen #wwAxo{display:block;width:100%;height:min(78vh,900px);user-select:none;-webkit-user-select:none}#wonen #wwAxo path{transition:fill .25s}
+#wonen .ww-axo{position:relative}#wonen .ww-woning{position:absolute;left:clamp(20px,4vw,48px);bottom:0;width:min(400px,calc(100% - 40px));background:var(--bg);border:2px solid var(--ink);padding:16px;display:grid;gap:6px}#wonen .ww-woning[hidden]{display:none}
+#wonen #wwPlek{color:var(--muted);font-size:15px}#wonen #wwNaam{font-weight:700;font-size:clamp(22px,2.6vw,30px);line-height:1.15;letter-spacing:-.02em}
+#wonen .ww-woning div{display:flex;gap:8px;margin-top:8px}#wonen .ww-woning button{min-width:44px;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:700 16px Inter,Helvetica,Arial,sans-serif;cursor:pointer}
+#wonen .ww-hint{text-align:center;color:var(--muted);font-size:14px;padding:0 20px}
+#wonen .ww-tekst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px clamp(24px,6vw,96px);padding:clamp(56px,10vh,120px) clamp(20px,4vw,48px)}
+#wonen .ww-tekst h2,#wonen .ww-leden h2{font-weight:700;font-size:clamp(26px,3.6vw,46px);line-height:1.08;letter-spacing:-.025em}
+#wonen .ww-tekst div{display:grid;gap:1em;max-width:62ch}
+#wonen .ww-leden{background:var(--groen);padding:clamp(48px,9vh,100px) clamp(20px,4vw,48px)}
+#wonen .ww-leden p.flow{font-weight:700;font-size:clamp(20px,3vw,38px);line-height:1.75;margin:clamp(12px,3vh,28px) 0 24px;max-width:1240px}
+#wonen .leden-naam{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;white-space:nowrap}#wonen .leden-naam:hover{background:var(--ink);color:var(--groen);text-decoration:none}
+#wonen .ww-leden .meer{max-width:60ch}#wonen .ww-leden .meer a{color:inherit;font-weight:700}
+#wonen footer{padding:24px clamp(20px,4vw,48px);font-size:14px;color:var(--muted)}#wonen footer a{color:inherit}
+#wonen .ww-beeld{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(14px,2vw,28px);padding:0 clamp(20px,4vw,48px) clamp(56px,10vh,120px);align-items:start}
+#wonen .ww-tekst{padding-bottom:clamp(36px,6vh,64px)!important}
+#wonen .ww-beeld figure{margin:0;grid-column:span 3}#wonen .ww-beeld figure.groot{grid-column:1/-1}
+#wonen .ww-beeld img{display:block;width:100%;height:auto}#wonen .ww-beeld figure:not(.groot) img{aspect-ratio:4/3;object-fit:cover}
+#wonen .ww-beeld figcaption{margin-top:10px;font-size:15px;line-height:1.45;max-width:62ch}#wonen .ww-beeld b{font-weight:700}
+@media(max-width:700px){#wonen .ww-beeld figure{grid-column:1/-1}#wonen .ww-beeld figure:not(.groot) img{aspect-ratio:auto}}
+@media(max-width:700px){#wonen .ww-tekst{grid-template-columns:minmax(0,1fr)}#wonen #wwAxo{height:auto;aspect-ratio:1/1.02}#wonen .ww-knoppen button{font-size:15px;padding:8px 12px 8px 8px}}
 </style>
 
 <!-- BEGINPAGINA -->
@@ -262,6 +297,7 @@ nav{transition:opacity .5s ease .15s}
   <a class="brand" href="#toennu" data-go="toennu">Utopia<br>Rotterdam</a>
   <div class="menu">
     <a href="#toennu" data-go="toennu">Toen &amp; Nu</a>
+    <a href="#wonen" data-go="wonen">Wonen &amp; Werken</a>
     <a href="#leden" data-go="leden">Leden</a>
     <a href="#contact" data-go="contact">Contact</a>
   </div>
@@ -302,6 +338,24 @@ nav{transition:opacity .5s ease .15s}
   </div>
   <button class="tn-arrow left" id="tnPrev" aria-label="Naar Nu"><span class="tn-arrow-inner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4 L8 12 L16 20 Z" fill="currentColor"/></svg><span>Nu</span></span></button>
   <button class="tn-arrow right" id="tnNext" aria-label="Naar Toen"><span class="tn-arrow-inner"><span>Toen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 L16 12 L8 20 Z" fill="currentColor"/></svg></span></button>
+</section>
+
+<section id="wonen" class="page">
+<header class="ww-kop"><h1>Wonen &amp; Werken</h1><div class="ww-knoppen" role="group" aria-label="Laat alleen zien"><button data-f="wonen" aria-pressed="false"><i></i>Wonen</button><button data-f="werken" aria-pressed="false"><i></i>Werken / horeca</button></div></header>
+<div class="ww-axo"><svg id="wwAxo" xmlns="http://www.w3.org/2000/svg" role="img" tabindex="0" aria-label="Axonometrie van het Utopia-complex. Woonruimtes zijn groen, werkruimtes en horeca zwart. Met Enter zoom je in op een woning."></svg>
+<div class="ww-woning" id="wwWoning" hidden aria-live="polite"><p id="wwPlek"></p><p id="wwNaam"></p><div><button id="wwVorige" aria-label="Vorige woning">←</button><button id="wwVolgende" aria-label="Volgende woning">→</button><button id="wwTerug">Hele complex</button></div></div></div>
+<p class="ww-hint">Tik op een groen vlak om in te zoomen.</p>
+<section class="ww-tekst"><h2>Een lappendeken van wonen en werken</h2><div>
+<p>Utopia is een vereniging van makers die op één plek wonen en werken. In 1977 kreeg de groep de sleutels van de watertoren. Kort daarna tekende Chiel het complex al met woningen, een koffiehuis en werkplaatsen door elkaar.</p>
+<p>Zo is het gebleven. In Hal 2 en Hal 3 liggen woningen boven de werkvloer. In de villa zit een werkplek tussen de woningen in. In de toren wordt vanaf de begane grond gewoond, met een restaurant ernaast.</p>
+<p>Een strikte scheiding is er dus nooit geweest. De groene en zwarte vlakken in de tekening vormen samen het patroon van bijna vijftig jaar Utopia.</p></div></section>
+<section class="ww-beeld" aria-label="Beelden van wonen en werken bij Utopia">
+<figure class="groot"><img src="media/toen/het-complex-rond-de-toren-1.jpg" width="1100" height="782" alt="Tekening van het complex van bovenaf, met opengewerkte toren, hallen en villa vol mensen en werkplekken"><figcaption><b>1978–79</b> Chiel tekende het complex met wonen en koffiehuis in de toren (C) en werkplaatsen in de hallen (D).</figcaption></figure>
+<figure><img src="media/toen/nieuw-leven-in-de-watertoren.jpg" width="725" height="816" alt="Krantenartikel met de kop Werkgroep Utopia blaast oude watertoren nieuw leven in" style="object-position:top"><figcaption><b>1979</b> De Woonkrant schrijft over de nieuwe bewoners van de toren.</figcaption></figure>
+<figure><img src="media/toen/zeventien-in-de-watertorenflat.jpg" width="1100" height="756" alt="Tijdschriftspread met een foto van de watertoren en het woord watertorenflat"><figcaption><b>Begin jaren '80</b> VIVA over de zeventien mensen die wonen en werken in de ‘watertorenflat’.</figcaption></figure>
+</section>
+<section class="ww-leden"><h2>Woonleden</h2><p class="flow"><a class="leden-naam" href="#lid/stijn-belonje">Stijn Belonje</a>, <a class="leden-naam" href="#lid/betty-van-den-boogert">Betty van den Boogert</a>, <a class="leden-naam" href="#lid/jelle-feringa">Jelle Feringa</a>, <a class="leden-naam" href="#lid/cor-van-der-hout">Cor van der Hout</a>, <a class="leden-naam" href="#lid/ilse-leenders">Ilse Leenders</a>, <a class="leden-naam" href="#lid/victor-mani">Victor Mani</a>, <a class="leden-naam" href="#lid/marieke-van-der-meer">Marieke van der Meer</a>, <a class="leden-naam" href="#lid/adriaan-persons">Adriaan Persons</a>, <a class="leden-naam" href="#lid/chiel-van-der-stelt">Chiel van der Stelt</a>, <a class="leden-naam" href="#lid/maud-timmermans">Maud Timmermans</a>, <a class="leden-naam" href="#lid/hans-van-den-tol">Hans van den Tol</a>, <a class="leden-naam" href="#lid/richard-toonen">Richard Toonen</a>, <a class="leden-naam" href="#lid/kelly-vincent">Kelly Vincent</a>, <a class="leden-naam" href="#lid/walter-vincent">Walter Vincent</a>, <a class="leden-naam" href="#lid/hans-werlemann">Hans Werlemann</a>, <a class="leden-naam" href="#lid/tineke-werlemann">Tineke Werlemann</a>, <a class="leden-naam" href="#lid/joep-wijnen">Joep Wijnen</a></p><p class="meer">Niet elk lid woont op het complex. Alle leden staan op de pagina <a href="#leden" data-go="leden">Leden</a>.</p></section>
+<footer>CV Utopia © 2026 — Watertorenweg 180, 3063 HA Rotterdam. Contouren: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-bijdragers</a></footer>
 </section>
 
 <section id="leden" class="page">
@@ -619,7 +673,7 @@ overlay.addEventListener("click",e=>{if(e.target===overlay)closeMember();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMember();});
 
 let active="toennu";
-const pages=["toennu","leden","lid","contact"];
+const pages=["toennu","wonen","leden","lid","contact"];
 /* Toont een scherm. extra = {lid:slug} voor een ledenpagina.
    vanHistory=true als de aanroep uit de terug/vooruit-knop komt (dan geen nieuwe stap). */
 function toonScherm(id){
@@ -645,6 +699,9 @@ function go(id,extra,vanHistory){
   }catch(e){}
 }
 document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();var id=a.dataset.go;go(id);var el=document.getElementById(id);if(el)window.scrollTo({top:el.offsetTop,behavior:"smooth"});}));
+
+/* Woonleden op de pagina Wonen & Werken openen hun ledenpagina. */
+document.querySelectorAll("#wonen .leden-naam").forEach(a=>a.addEventListener("click",e=>{var m=lidVanSlug(a.hash.replace("#lid/",""));if(m){e.preventDefault();openLid(m);}}));
 
 /* Terug/vooruit-knop van de browser: lees de URL en toon het juiste scherm. */
 function routeVanHash(vanHistory){
@@ -819,5 +876,90 @@ window.addEventListener("load",tnReset);
   var x0=null;
   fv.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});
   fv.addEventListener("touchend",function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) stap(dx<0?1:-1); x0=null; },{passive:true});
+})();
+</script>
+<script>
+/* Axo van het complex. De tekening staat als data in A: voetafdrukken in meters en per laag de vlakken met hun gebruik.
+   W: [code, plek, samenstelling] per woning. Er staan bewust geen namen bij: alles in dit bestand is voor elke
+   bezoeker leesbaar, ook als het niet in beeld staat. */
+(function(){
+const A={"B":{"villa":{"naam":"De Villa","p":[[11.1,-100],[20.1,-100],[20.1,-90.6],[22.1,-90.6],[22.1,-88],[23,-88],[23.8,-87],[23.8,-85.2],[23,-84.2],[22.1,-84.2],[22.1,-83.5],[20.1,-83.5],[20.1,-74],[11.1,-74],[11.1,-83.5],[7.2,-83.5],[7.2,-90.6],[11.1,-90.6]],"n":3,"h":10.5,"laagp":{"2":[[7.2,-90.6],[22.1,-90.6],[22.1,-83.5],[7.2,-83.5]]},"lagen":[[{"f":[[11.1,-100],[20.1,-100],[20.1,-90.6],[15.1,-90.6],[11.1,-90.6]],"g":"wonen","d":1,"w":"villa-noord"},{"f":[[20.1,-90.6],[22.1,-90.6],[22.1,-88],[23,-88],[23.8,-87],[23.8,-85.2],[23,-84.2],[22.1,-84.2],[22.1,-83.5],[20.1,-83.5],[15.35,-83.5],[15.1,-90.6]],"g":"werken"},{"f":[[20.1,-83.5],[20.1,-74],[11.1,-74],[11.1,-83.5],[15.35,-83.5]],"g":"wonen","d":1,"w":"villa-zuid"},{"f":[[11.1,-83.5],[7.2,-83.5],[7.2,-90.6],[11.1,-90.6],[15.1,-90.6],[15.35,-83.5]],"g":"werken"}],[{"f":[[11.1,-100],[20.1,-100],[20.1,-90.6],[11.1,-90.6]],"g":"wonen","d":1,"w":"villa-noord"},{"f":[[20.1,-90.6],[22.1,-90.6],[22.1,-88],[23,-88],[23.8,-87],[23.8,-85.2],[23,-84.2],[22.1,-84.2],[22.1,-83.5],[20.1,-83.5],[11.1,-83.5],[7.2,-83.5],[7.2,-90.6],[11.1,-90.6]],"g":"wonen","w":"villa-1"},{"f":[[20.1,-83.5],[20.1,-74],[11.1,-74],[11.1,-83.5]],"g":"wonen","d":1,"w":"villa-zuid"}],[{"f":[[7.2,-90.6],[22.1,-90.6],[22.1,-83.5],[7.2,-83.5]],"g":"wonen","w":"villa-2"}]]},"proef":{"naam":"Proefsnelfilter","p":[[-4.7,-68.8],[6.8,-68.8],[6.8,-70.8],[11,-70.8],[11,-72.2],[16.1,-72.2],[16.1,-68.6],[16.4,-68.6],[16.4,-61.5],[13.5,-61.5],[13.5,-58.8],[6.6,-58.8],[6.6,-61.2],[-3.4,-61.2],[-3.4,-62.7],[-4.7,-62.7]],"n":2,"h":7,"lagen":[[{"f":[[-4.7,-68.8],[-3.4,-68.8],[-3.4,-62.7],[-4.7,-62.7]],"g":"wonen","op":1,"w":"proef-woning"},{"f":[[-3.4,-68.8],[6.8,-68.8],[6.8,-70.8],[11,-70.8],[11,-68.8],[11.85,-68.6],[16.1,-68.6],[16.4,-68.6],[16.4,-61.5],[13.5,-61.5],[13.5,-58.8],[6.6,-58.8],[6.6,-61.2],[-3.4,-61.2],[-3.4,-62.7]],"g":"werken"},{"f":[[11,-70.8],[11,-72.2],[16.1,-72.2],[16.1,-68.6],[11.85,-68.6],[11,-68.8]],"g":null}],[{"f":[[-4.7,-68.8],[6.8,-68.8],[6.6,-61.2],[-3.4,-61.2],[-3.4,-62.7],[-4.7,-62.7]],"g":"wonen","w":"proef-woning"},{"f":[[6.8,-68.8],[6.8,-70.8],[11,-70.8],[11,-72.2],[16.1,-72.2],[16.1,-68.6],[16.4,-68.6],[16.4,-61.5],[13.5,-61.5],[13.5,-58.8],[6.6,-58.8],[6.6,-61.2]],"g":"werken"}]]},"toren":{"naam":"Watertoren","p":[[16.1,-33.7],[16.01,-32.34],[15.75,-31.01],[15.31,-29.72],[14.71,-28.5],[13.95,-27.37],[13.05,-26.35],[12.03,-25.45],[10.9,-24.69],[9.68,-24.09],[8.39,-23.65],[7.06,-23.39],[5.7,-23.3],[4.34,-23.39],[3.01,-23.65],[1.72,-24.09],[0.5,-24.69],[-0.63,-25.45],[-1.65,-26.35],[-2.55,-27.37],[-3.31,-28.5],[-3.91,-29.72],[-4.35,-31.01],[-4.61,-32.34],[-4.7,-33.7],[-4.61,-35.06],[-4.35,-36.39],[-3.91,-37.68],[-3.31,-38.9],[-2.55,-40.03],[-1.65,-41.05],[-0.63,-41.95],[0.5,-42.71],[1.72,-43.31],[3.01,-43.75],[4.34,-44.01],[5.7,-44.1],[7.06,-44.01],[8.39,-43.75],[9.68,-43.31],[10.9,-42.71],[12.03,-41.95],[13.05,-41.05],[13.95,-40.03],[14.71,-38.9],[15.31,-37.68],[15.75,-36.39],[16.01,-35.06]],"n":4,"h":48,"z":[0,5.4,9.4,13.5,17.6,22.4,28.7],"r":[10.4,10.4,10.4,10.4,10.4,11.1,10.4],"lagen":[[{"f":[[16.1,-33.7],[16.09,-33.16],[16.04,-32.61],[15.97,-32.07],[15.87,-31.54],[15.75,-31.01],[15.59,-30.49],[15.41,-29.97],[15.2,-29.47],[14.97,-28.98],[14.71,-28.5],[14.42,-28.04],[14.11,-27.59],[13.78,-27.16],[13.43,-26.74],[13.05,-26.35],[12.66,-25.97],[12.24,-25.62],[11.81,-25.29],[11.36,-24.98],[10.9,-24.69],[10.42,-24.43],[9.93,-24.2],[9.43,-23.99],[8.91,-23.81],[8.39,-23.65],[7.86,-23.53],[7.33,-23.43],[6.79,-23.36],[6.24,-23.31],[5.7,-23.3],[5.7,-44.1],[6.24,-44.09],[6.79,-44.04],[7.33,-43.97],[7.86,-43.87],[8.39,-43.75],[8.91,-43.59],[9.43,-43.41],[9.93,-43.2],[10.42,-42.97],[10.9,-42.71],[11.36,-42.42],[11.81,-42.11],[12.24,-41.78],[12.66,-41.43],[13.05,-41.05],[13.43,-40.66],[13.78,-40.24],[14.11,-39.81],[14.42,-39.36],[14.71,-38.9],[14.97,-38.42],[15.2,-37.93],[15.41,-37.43],[15.59,-36.91],[15.75,-36.39],[15.87,-35.86],[15.97,-35.33],[16.04,-34.79],[16.09,-34.24]],"g":"werken"},{"f":[[5.7,-23.3],[5.16,-23.31],[4.61,-23.36],[4.07,-23.43],[3.54,-23.53],[3.01,-23.65],[2.49,-23.81],[1.97,-23.99],[1.47,-24.2],[0.98,-24.43],[0.5,-24.69],[0.04,-24.98],[-0.41,-25.29],[-0.84,-25.62],[-1.26,-25.97],[-1.65,-26.35],[-2.03,-26.74],[-2.38,-27.16],[-2.71,-27.59],[-3.02,-28.04],[-3.31,-28.5],[-3.57,-28.98],[-3.8,-29.47],[-4.01,-29.97],[-4.19,-30.49],[-4.35,-31.01],[-4.47,-31.54],[-4.57,-32.07],[-4.64,-32.61],[-4.69,-33.16],[-4.7,-33.7],[-4.69,-34.24],[-4.64,-34.79],[-4.57,-35.33],[-4.47,-35.86],[-4.35,-36.39],[-4.19,-36.91],[-4.01,-37.43],[-3.8,-37.93],[-3.57,-38.42],[-3.31,-38.9],[-3.02,-39.36],[-2.71,-39.81],[-2.38,-40.24],[-2.03,-40.66],[-1.65,-41.05],[-1.26,-41.43],[-0.84,-41.78],[-0.41,-42.11],[0.04,-42.42],[0.5,-42.71],[0.98,-42.97],[1.47,-43.2],[1.97,-43.41],[2.49,-43.59],[3.01,-43.75],[3.54,-43.87],[4.07,-43.97],[4.61,-44.04],[5.16,-44.09],[5.7,-44.1]],"g":"wonen","w":"toren-0-west"},{"f":[[17.03,-41.93],[18.06,-40.27],[18.86,-38.49],[19.39,-36.61],[19.67,-34.68],[19.67,-32.72],[19.39,-30.79],[18.86,-28.91],[18.06,-27.13],[14.8,-28.66],[15.39,-29.93],[15.81,-31.27],[16.05,-32.66],[16.09,-34.06],[15.95,-35.46],[15.62,-36.83],[15.11,-38.14],[14.42,-39.36]],"g":null}],[{"f":[[16.1,-33.7],[16.09,-33.16],[16.04,-32.61],[15.97,-32.07],[15.87,-31.54],[15.75,-31.01],[15.59,-30.49],[15.41,-29.97],[15.2,-29.47],[14.97,-28.98],[14.71,-28.5],[14.42,-28.04],[14.11,-27.59],[13.78,-27.16],[13.43,-26.74],[13.05,-26.35],[12.66,-25.97],[12.24,-25.62],[11.81,-25.29],[11.36,-24.98],[10.9,-24.69],[10.42,-24.43],[9.93,-24.2],[9.43,-23.99],[8.91,-23.81],[8.39,-23.65],[7.86,-23.53],[7.33,-23.43],[6.79,-23.36],[6.24,-23.31],[5.7,-23.3],[5.7,-44.1],[6.24,-44.09],[6.79,-44.04],[7.33,-43.97],[7.86,-43.87],[8.39,-43.75],[8.91,-43.59],[9.43,-43.41],[9.93,-43.2],[10.42,-42.97],[10.9,-42.71],[11.36,-42.42],[11.81,-42.11],[12.24,-41.78],[12.66,-41.43],[13.05,-41.05],[13.43,-40.66],[13.78,-40.24],[14.11,-39.81],[14.42,-39.36],[14.71,-38.9],[14.97,-38.42],[15.2,-37.93],[15.41,-37.43],[15.59,-36.91],[15.75,-36.39],[15.87,-35.86],[15.97,-35.33],[16.04,-34.79],[16.09,-34.24]],"g":"wonen","w":"toren-1-oost"},{"f":[[5.7,-23.3],[5.16,-23.31],[4.61,-23.36],[4.07,-23.43],[3.54,-23.53],[3.01,-23.65],[2.49,-23.81],[1.97,-23.99],[1.47,-24.2],[0.98,-24.43],[0.5,-24.69],[0.04,-24.98],[-0.41,-25.29],[-0.84,-25.62],[-1.26,-25.97],[-1.65,-26.35],[-2.03,-26.74],[-2.38,-27.16],[-2.71,-27.59],[-3.02,-28.04],[-3.31,-28.5],[-3.57,-28.98],[-3.8,-29.47],[-4.01,-29.97],[-4.19,-30.49],[-4.35,-31.01],[-4.47,-31.54],[-4.57,-32.07],[-4.64,-32.61],[-4.69,-33.16],[-4.7,-33.7],[-4.69,-34.24],[-4.64,-34.79],[-4.57,-35.33],[-4.47,-35.86],[-4.35,-36.39],[-4.19,-36.91],[-4.01,-37.43],[-3.8,-37.93],[-3.57,-38.42],[-3.31,-38.9],[-3.02,-39.36],[-2.71,-39.81],[-2.38,-40.24],[-2.03,-40.66],[-1.65,-41.05],[-1.26,-41.43],[-0.84,-41.78],[-0.41,-42.11],[0.04,-42.42],[0.5,-42.71],[0.98,-42.97],[1.47,-43.2],[1.97,-43.41],[2.49,-43.59],[3.01,-43.75],[3.54,-43.87],[4.07,-43.97],[4.61,-44.04],[5.16,-44.09],[5.7,-44.1]],"g":"wonen","w":"toren-1-west"}],[{"f":[[16.1,-33.7],[16.09,-33.16],[16.04,-32.61],[15.97,-32.07],[15.87,-31.54],[15.75,-31.01],[15.59,-30.49],[15.41,-29.97],[15.2,-29.47],[14.97,-28.98],[14.71,-28.5],[14.42,-28.04],[14.11,-27.59],[13.78,-27.16],[13.43,-26.74],[13.05,-26.35],[12.66,-25.97],[12.24,-25.62],[11.81,-25.29],[11.36,-24.98],[10.9,-24.69],[10.42,-24.43],[9.93,-24.2],[9.43,-23.99],[8.91,-23.81],[8.39,-23.65],[7.86,-23.53],[7.33,-23.43],[6.79,-23.36],[6.24,-23.31],[5.7,-23.3],[5.7,-44.1],[6.24,-44.09],[6.79,-44.04],[7.33,-43.97],[7.86,-43.87],[8.39,-43.75],[8.91,-43.59],[9.43,-43.41],[9.93,-43.2],[10.42,-42.97],[10.9,-42.71],[11.36,-42.42],[11.81,-42.11],[12.24,-41.78],[12.66,-41.43],[13.05,-41.05],[13.43,-40.66],[13.78,-40.24],[14.11,-39.81],[14.42,-39.36],[14.71,-38.9],[14.97,-38.42],[15.2,-37.93],[15.41,-37.43],[15.59,-36.91],[15.75,-36.39],[15.87,-35.86],[15.97,-35.33],[16.04,-34.79],[16.09,-34.24]],"g":"wonen","w":"toren-2-oost"},{"f":[[5.7,-23.3],[5.16,-23.31],[4.61,-23.36],[4.07,-23.43],[3.54,-23.53],[3.01,-23.65],[2.49,-23.81],[1.97,-23.99],[1.47,-24.2],[0.98,-24.43],[0.5,-24.69],[0.04,-24.98],[-0.41,-25.29],[-0.84,-25.62],[-1.26,-25.97],[-1.65,-26.35],[-2.03,-26.74],[-2.38,-27.16],[-2.71,-27.59],[-3.02,-28.04],[-3.31,-28.5],[-3.57,-28.98],[-3.8,-29.47],[-4.01,-29.97],[-4.19,-30.49],[-4.35,-31.01],[-4.47,-31.54],[-4.57,-32.07],[-4.64,-32.61],[-4.69,-33.16],[-4.7,-33.7],[-4.69,-34.24],[-4.64,-34.79],[-4.57,-35.33],[-4.47,-35.86],[-4.35,-36.39],[-4.19,-36.91],[-4.01,-37.43],[-3.8,-37.93],[-3.57,-38.42],[-3.31,-38.9],[-3.02,-39.36],[-2.71,-39.81],[-2.38,-40.24],[-2.03,-40.66],[-1.65,-41.05],[-1.26,-41.43],[-0.84,-41.78],[-0.41,-42.11],[0.04,-42.42],[0.5,-42.71],[0.98,-42.97],[1.47,-43.2],[1.97,-43.41],[2.49,-43.59],[3.01,-43.75],[3.54,-43.87],[4.07,-43.97],[4.61,-44.04],[5.16,-44.09],[5.7,-44.1]],"g":"wonen","w":"toren-2-west"}],[{"f":[[16.1,-33.7],[16.09,-33.16],[16.04,-32.61],[15.97,-32.07],[15.87,-31.54],[15.75,-31.01],[15.59,-30.49],[15.41,-29.97],[15.2,-29.47],[14.97,-28.98],[14.71,-28.5],[14.42,-28.04],[14.11,-27.59],[13.78,-27.16],[13.43,-26.74],[13.05,-26.35],[12.66,-25.97],[12.24,-25.62],[11.81,-25.29],[11.36,-24.98],[10.9,-24.69],[10.42,-24.43],[9.93,-24.2],[9.43,-23.99],[8.91,-23.81],[8.39,-23.65],[7.86,-23.53],[7.33,-23.43],[6.79,-23.36],[6.24,-23.31],[5.7,-23.3],[5.7,-44.1],[6.24,-44.09],[6.79,-44.04],[7.33,-43.97],[7.86,-43.87],[8.39,-43.75],[8.91,-43.59],[9.43,-43.41],[9.93,-43.2],[10.42,-42.97],[10.9,-42.71],[11.36,-42.42],[11.81,-42.11],[12.24,-41.78],[12.66,-41.43],[13.05,-41.05],[13.43,-40.66],[13.78,-40.24],[14.11,-39.81],[14.42,-39.36],[14.71,-38.9],[14.97,-38.42],[15.2,-37.93],[15.41,-37.43],[15.59,-36.91],[15.75,-36.39],[15.87,-35.86],[15.97,-35.33],[16.04,-34.79],[16.09,-34.24]],"g":"wonen","w":"toren-3-oost"},{"f":[[5.7,-23.3],[5.16,-23.31],[4.61,-23.36],[4.07,-23.43],[3.54,-23.53],[3.01,-23.65],[2.49,-23.81],[1.97,-23.99],[1.47,-24.2],[0.98,-24.43],[0.5,-24.69],[0.04,-24.98],[-0.41,-25.29],[-0.84,-25.62],[-1.26,-25.97],[-1.65,-26.35],[-2.03,-26.74],[-2.38,-27.16],[-2.71,-27.59],[-3.02,-28.04],[-3.31,-28.5],[-3.57,-28.98],[-3.8,-29.47],[-4.01,-29.97],[-4.19,-30.49],[-4.35,-31.01],[-4.47,-31.54],[-4.57,-32.07],[-4.64,-32.61],[-4.69,-33.16],[-4.7,-33.7],[-4.69,-34.24],[-4.64,-34.79],[-4.57,-35.33],[-4.47,-35.86],[-4.35,-36.39],[-4.19,-36.91],[-4.01,-37.43],[-3.8,-37.93],[-3.57,-38.42],[-3.31,-38.9],[-3.02,-39.36],[-2.71,-39.81],[-2.38,-40.24],[-2.03,-40.66],[-1.65,-41.05],[-1.26,-41.43],[-0.84,-41.78],[-0.41,-42.11],[0.04,-42.42],[0.5,-42.71],[0.98,-42.97],[1.47,-43.2],[1.97,-43.41],[2.49,-43.59],[3.01,-43.75],[3.54,-43.87],[4.07,-43.97],[4.61,-44.04],[5.16,-44.09],[5.7,-44.1]],"g":"wonen","w":"toren-3-west"}]]},"hal-0":{"naam":"Hal 0","p":[[12.7,-19.2],[-2.4,-19.2],[-2.38,-27.16],[-1.43,-26.12],[-0.34,-25.23],[0.86,-24.5],[2.14,-23.93],[3.49,-23.54],[4.88,-23.33],[6.29,-23.32],[7.68,-23.49],[9.04,-23.85],[10.34,-24.39],[11.55,-25.1],[12.66,-25.97]],"n":1,"h":4,"lagen":[[{"f":[[12.7,-19.2],[-2.4,-19.2],[-2.38,-27.16],[-1.43,-26.12],[-0.34,-25.23],[0.86,-24.5],[2.14,-23.93],[3.49,-23.54],[4.88,-23.33],[6.29,-23.32],[7.68,-23.49],[9.04,-23.85],[10.34,-24.39],[11.55,-25.1],[12.66,-25.97]],"g":"werken"}]]},"hal-1":{"naam":"Hal 1","p":[[-5.9,-19.2],[14.6,-19.2],[14.6,-7.4],[-5.9,-7.4]],"n":2,"h":6,"lagen":[[{"f":[[-5.9,-19.2],[14.6,-19.2],[14.6,-7.4],[-5.9,-7.4]],"g":"werken"}],[{"f":[[-5.9,-19.2],[14.6,-19.2],[14.6,-7.4],[-5.9,-7.4]],"g":"werken"}]]},"hal-2":{"naam":"Hal 2","p":[[-5.9,-7.4],[17.2,-7.4],[17.2,3.8],[-5.9,3.8]],"n":2,"h":7,"vide":[-5.9,-7.4,5.6,3.8],"lagen":[[{"f":[[-5.9,-7.4],[17.2,-7.4],[17.2,3.8],[-5.9,3.8]],"g":"werken"}],[{"f":[[5.6,-7.4],[17.2,-7.4],[17.2,3.8],[5.6,3.8]],"g":"wonen","w":"hal-2-1"}]]},"hal-3":{"naam":"Hal 3","p":[[-5.9,3.8],[17.2,3.8],[17.2,14.6],[-5.9,14.6]],"n":2,"h":7,"vide":[-5.9,3.8,5.6,14.6],"lagen":[[{"f":[[-5.9,3.8],[17.2,3.8],[17.2,14.6],[-5.9,14.6]],"g":"werken"}],[{"f":[[5.6,3.8],[17.2,3.8],[17.2,14.6],[5.6,14.6]],"g":"wonen","w":"hal-3-1"}]]},"hal-4":{"naam":"Hal 4","p":[[-6.5,14.6],[17.2,14.6],[17.2,54.9],[-6.5,54.9]],"n":1,"h":4,"lagen":[[{"f":[[-6.5,14.6],[0.25,14.6],[0.25,45],[-6.5,45]],"g":"wonen","w":"hal-4-0"}]]}},"strook":[[-6.5,14.6],[0.25,14.6],[0.25,45],[-6.5,45]],"hal4":[[0.25,14.6],[17.2,14.6],[17.2,42.4],[13.2,42.4],[13.2,45],[0.25,45]],"kop":[[-6.5,45],[13.2,45],[13.2,42.4],[17.2,42.4],[17.2,54.9],[-6.5,54.9]],"uit":[[17.03,-41.93],[18.06,-40.27],[18.86,-38.49],[19.39,-36.61],[19.67,-34.68],[19.67,-32.72],[19.39,-30.79],[18.86,-28.91],[18.06,-27.13],[14.8,-28.66],[15.39,-29.93],[15.81,-31.27],[16.05,-32.66],[16.09,-34.06],[15.95,-35.46],[15.62,-36.83],[15.11,-38.14],[14.42,-39.36]]};
+const W=[["villa-noord", "De Villa, begane grond en eerste verdieping", "Lid + familie"], ["villa-zuid", "De Villa, begane grond en eerste verdieping", "Lid"], ["villa-1", "De Villa, eerste verdieping", "Lid"], ["villa-2", "De Villa, zolder", "Lid"], ["proef-woning", "Proefsnelfilter, begane grond en eerste verdieping", "Lid"], ["toren-0-west", "Watertoren, begane grond", "Lid"], ["toren-1-oost", "Watertoren, eerste verdieping", "Lid + partner"], ["toren-1-west", "Watertoren, eerste verdieping", "Leden + familie"], ["toren-2-oost", "Watertoren, tweede verdieping", "Lid + familie"], ["toren-2-west", "Watertoren, tweede verdieping", "Leden"], ["toren-3-oost", "Watertoren, derde verdieping", "Lid + partner"], ["toren-3-west", "Watertoren, derde verdieping", "Lid + familie"], ["hal-2-1", "Hal 2, eerste verdieping", "Lid"], ["hal-3-1", "Hal 3, eerste verdieping", "Lid"], ["hal-4-0", "Hal 4, begane grond", "Lid"]];
+const B=A.B,svg=document.getElementById('wwAxo'),C=[5.7,-33.7],V='#fff',I='#111',KL={wonen:'#39ff14',werken:'#000'};
+// vaste hoek en vloerafstand: zo gekozen dat van elke woning minstens 95% van de vloer in zicht is
+const theta=-42,gat=7;let alleen='',nu='',zt=0,dik=1;
+const kleur=g=>g&&(!alleen||g===alleen)?KL[g]:V;
+const cirkel=r=>Array.from({length:48},(_,i)=>{const t=i*7.5*Math.PI/180;return[C[0]+r*Math.cos(t),C[1]+r*Math.sin(t)]});
+const niveaus=b=>b.z||Array.from({length:b.n},(_,i)=>b.h/b.n*i);
+const pad=p=>'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+'Z';
+const hull=P=>{P=[...P].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const h=Q=>{const o=[];for(const q of Q){while(o.length>1&&(o.at(-1)[0]-o.at(-2)[0])*(q[1]-o.at(-2)[1])-(o.at(-1)[1]-o.at(-2)[1])*(q[0]-o.at(-2)[0])<=0)o.pop();o.push(q)}o.pop();return o};return[...h(P),...h(P.reverse())]};
+const box=p=>{const x=p.map(q=>q[0]),y=p.map(q=>q[1]);return[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]},mid=p=>{const k=box(p);return[(k[0]+k[2])/2,(k[1]+k[3])/2]};
+const teken=()=>{const a=theta*Math.PI/180,c=Math.cos(a),s=Math.sin(a),sf=.5,cf=.866;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,d0=1e9,d1=-1e9,d2=1e9,d3=-1e9;dik=1-.55*zt;
+const P=(p,z)=>{const X=(p[0]-5)*c-(p[1]+22)*s,Y=((p[0]-5)*s+(p[1]+22)*c)*sf-z*cf;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y);return[X,Y]},diep=q=>q[0]*s+q[1]*c;
+// volgorde van achter naar voren
+const achter=(i,j)=>{const p=box(B[i].p),q=box(B[j].p),e=.01;if(p[3]<=q[1]+e)return c>0;if(q[3]<=p[1]+e)return c<0;if(p[2]<=q[0]+e)return s>0;if(q[2]<=p[0]+e)return s<0;return diep(mid(B[i].p))<diep(mid(B[j].p))};
+const rest=Object.keys(B),orde=[];while(rest.length){let k=rest.findIndex(x=>rest.every(y=>y===x||!achter(y,x)));orde.push(rest.splice(Math.max(0,k),1)[0])}
+const L=(p,q,w)=>`<path d="M${p[0].toFixed(2)} ${p[1].toFixed(2)}L${q[0].toFixed(2)} ${q[1].toFixed(2)}" stroke="${I}" stroke-width="${((w||.28)*dik).toFixed(3)}"/>`;
+const vlak=(p,z,f,w,x)=>`<path${x||''} d="${pad(p.map(q=>P(q,z)))}" fill="${f}" stroke="${I}" stroke-width="${(w*dik).toFixed(3)}" stroke-linejoin="round"/>`;
+const prisma=(p,z,h,rond,ex,vloer)=>{const n=p.length,neg=p.reduce((t,q,i)=>{const r=p[(i+1)%n];return t+q[0]*r[1]-r[0]*q[1]},0)<0?-1:1;let ac='',vo='';
+const vl=p.map((q,i)=>{const r=p[(i+1)%n];return((r[1]-q[1])*s-(r[0]-q[0])*c)*neg>0});
+p.forEach((q,i)=>{const r=p[(i+1)%n],t=`<path d="${pad([P(q,z),P(r,z),P(r,z+h),P(q,z+h)])}" fill="${V}" fill-opacity="${vl[i]?.36:.5}"/>`;if(vl[i])vo+=t;else ac+=t;const j=(i+n-1)%n;if(!rond||vl[i]!==vl[j]){const e=L(P(q,z),P(q,z+h));if(vl[i]||vl[j])vo+=e;else ac+=e}});
+return(vloer?vlak(p,z,'none',.28):'')+vlak(vloer||p,z,V,.4)+(ex||'')+ac+vo+vlak(p,z+h,'none',.28)};
+const streep=(q,z0,z1,op)=>{const a=P(q,z0),b=P(q,z1);return`<path d="M${a[0].toFixed(2)} ${a[1].toFixed(2)}L${b[0].toFixed(2)} ${b[1].toFixed(2)}" stroke="${I}" stroke-opacity="${op}" stroke-width="${(.4*dik).toFixed(3)}" stroke-dasharray="${(1.2*dik).toFixed(2)} ${(.9*dik).toFixed(2)}"/>`};
+// stippellijnen tussen alle verdiepingen: op de zichtbare buitenhoeken, bij de toren op de twee randen
+const hoek=p=>{const n=p.length,o=p.reduce((t,q,i)=>{const r=p[(i+1)%n];return t+q[0]*r[1]-r[0]*q[1]},0)<0?-1:1,lang=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),zie=(a,b)=>((b[1]-a[1])*s-(b[0]-a[0])*c)*o>0;return p.filter((q,i)=>{const a=p[(i+n-1)%n],b=p[(i+1)%n];return((q[0]-a[0])*(b[1]-q[1])-(q[1]-a[1])*(b[0]-q[0]))*o>0&&Math.max(lang(a,q),lang(q,b))>=3&&(zie(a,q)||zie(q,b))})};
+const verbind=(p,z0,z1)=>p.map(q=>streep(q,z0,z1,1-.7*zt)).join(''),rand=r=>[[C[0]+r*c,C[1]-r*s],[C[0]-r*c,C[1]+r*s]];
+let uit='',zicht_=1;const namen=[];let op='';
+for(const i of orde){const b=B[i],z=niveaus(b);let top=0;
+z.forEach((zz,k)=>{const Z=zz+Math.min(k,b.n)*gat,F=b.lagen[k]||[],ex=F.map(v=>{const zelf=nu&&v.w===nu;if(zelf&&zt>.6)op=P([v.f.reduce((a,q)=>a+q[0],0)/v.f.length,v.f.reduce((a,q)=>a+q[1],0)/v.f.length],Z);if(zelf)for(const q of v.f){for(const y of[Z,Z+4]){const m=P(q,y);d0=Math.min(d0,m[0]);d1=Math.max(d1,m[0]);d2=Math.min(d2,m[1]);d3=Math.max(d3,m[1])}}return vlak(v.f,Z,kleur(v.g),zelf?.25+.6*zt:.25,`${v.w?` data-w="${v.w}" style="cursor:pointer"`:''}${nu&&!zelf?` fill-opacity="${1-.7*zt}"`:''}`)}).join('');let d='';
+if(i==='toren'){const ring=(r,h)=>cirkel(r).map(q=>P(q,Z+h)),st=(r1,h1,r2,h2)=>`<path data-dicht="1" d="${pad(hull([...ring(r1,h1),...ring(r2,h2)]))}" fill="${V}" stroke="${I}" stroke-width="${.35*dik}"/>`;
+if(k===5)return;const vast=k&&k<5?verbind(rand(10.4),Z-gat-.25,Z):'';if(k===4)d=vast+st(10.4,0,10.4,4.8)+st(11.1,4.8,11.1,11.1);
+else if(k===6){
+
+// dak en torentje als omwentelingslichamen: elk deel is een rij [straal, hoogte]
+const deel_=(p,ribben,randen)=>{const H=[],dk=Math.max(...p.map(a=>a[0]))<4?.42:.7;for(let q=1;q<p.length;q++)H.push(pad(hull([...ring(...p[q-1]),...ring(...p[q])])));
+let u=H.map(x=>`<path data-dicht="1" d="${x}" fill="${V}" stroke="${I}" stroke-width="${dk*dik}" stroke-linejoin="round"/>`).join('')+H.map(x=>`<path data-dicht="1" d="${x}" fill="${V}"/>`).join('');
+for(const q of randen||[]){const w=cirkel(p[q][0]),v=w.map((a,n)=>[a,ring(...p[q])[n]]).filter(a=>(a[0][0]-C[0])*s+(a[0][1]-C[1])*c>-.02*p[q][0]).sort((a,b)=>a[1][0]-b[1][0]);u+=`<path d="M${v.map(a=>a[1].map(y=>y.toFixed(2)).join(' ')).join('L')}" fill="none" stroke="${I}" stroke-width="${.2*dik}"/>`}
+if(ribben)for(let n=0;n<48;n+=ribben){const w=cirkel(1)[n];if((w[0]-C[0])*s+(w[1]-C[1])*c<.05)continue;u+=`<path d="M${p.map(a=>ring(...a)[n].map(y=>y.toFixed(2)).join(' ')).join('L')}" fill="none" stroke="${I}" stroke-width="${.13*dik}"/>`}return u};
+d=deel_([[10.4,0],[6.3,2.8]],4)+deel_([[6.3,2.8],[6.3,3.4]],0)+deel_([[6.3,3.4],[3.3,5.5]],0)+deel_([[3.3,5.5],[3.3,6.4]],2)+deel_([[2.45,5.7],[2.45,8.4],[2.78,8.9],[2.78,10.8]],0,[1,2])
++deel_([[2.6,10.8],[2.64,11.5],[2.55,12.2],[2.3,12.9],[1.9,13.5],[1.45,14],[.95,14.5]],4)+deel_([[.9,14.4],[1.53,15],[1.5,15.4],[.85,15.8]],0,[1])+deel_([[.8,15.8],[.8,16],[.4,16.2]],0)+deel_([[.38,16.1],[.03,19.4]],0);top=Z+20.5}
+else{const w=k?'':prisma(A.uit,Z,4),na=diep([18,-35])>diep(C);d=vast+(na?'':w)+prisma(cirkel(b.r[k]),Z,z[k+1]-zz-.25,1,ex)+(na?w:'')}}
+else{const h=b.h/b.n-(b.n>1?.25:0);
+if(i==='hal-4'){const w=prisma(A.strook,Z,h,0,ex);
+// Hal 4 met kop als één dicht volume; de kop steekt op 4 m hoogte uit en is daaronder open
+const g4=A.strook[1][0],H4=9,K4=4,wn=(a,b,z0,z1)=>[P(a,z0),P(b,z0),P(b,z1),P(a,z1)],tk=(q,zie)=>zie?`<path data-dicht="1" d="${pad(q)}" fill="${V}" stroke="${I}" stroke-width="${.35*dik}" stroke-linejoin="round"/>`:'';
+const onder=tk(wn([g4,45],[13.2,45],Z,Z+K4),c>0)+tk(wn([13.2,42.4],[17.2,42.4],Z,Z+K4),c>0)+tk(wn([13.2,42.4],[13.2,45],Z,Z+K4),s>0),
+west=tk(wn([g4,14.6],[g4,45],Z,Z+H4),s<0),
+rest4_=tk(wn([-6.5,45],[g4,45],Z+K4,Z+H4),c<0)+tk(wn([g4,14.6],[17.2,14.6],Z,Z+H4),c<0)+tk([[17.2,14.6,0],[17.2,42.4,0],[17.2,42.4,K4],[17.2,54.9,K4],[17.2,54.9,H4],[17.2,14.6,H4]].map(q=>P(q,Z+q[2])),s>0)+tk(wn([-6.5,45],[-6.5,54.9],Z+K4,Z+H4),s<0)+tk(wn([-6.5,54.9],[17.2,54.9],Z+K4,Z+H4),c>0)+tk([[g4,14.6],[17.2,14.6],[17.2,54.9],[-6.5,54.9],[-6.5,45],[g4,45]].map(q=>P(q,Z+H4)),1);
+d=s>0?w+onder+west+rest4_:c>0?onder+west+w+rest4_:onder+west+rest4_+w}
+else{const vd=k&&b.vide,p=b.laagp&&b.laagp[k]||b.p;d=prisma(p,Z,h,0,ex,vd?[[vd[2],vd[1]],[b.p[1][0],vd[1]],[b.p[1][0],vd[3]],[vd[2],vd[3]]]:null);
+if(k)d=verbind(hoek(p),Z-gat-.25,Z)+d;
+// de gekozen woning over twee lagen houdt haar eigen lijnen
+for(const v of F)if(nu&&v.w===nu){if(v.op)d+=hoek(v.f).map(q=>streep(q,Z+h,Z+h+.25+gat,zt)).join('');else if(v.d&&k)d=hoek(v.f).map(q=>streep(q,Z-gat-.25,Z,zt)).join('')+d}}}
+uit+=d});
+const k=box(b.p),t=s>0?1:-1,m=i==='toren'?P(C,top):P([(t>0?k[2]:k[0])+t*2.5,(k[1]+k[3])/2],0),an=i==='toren'?'middle':t*c<0?'end':'start';
+if(i!=='toren')P([(t>0?k[2]:k[0])+t*(i==='proef'?30:14)/Math.max(.5,Math.abs(c)),(k[1]+k[3])/2],0);
+namen.push([m,an,b.naam,i==='toren'?0:1.4])}
+// beeld: van het hele complex (zt=0) naar de gekozen woning (zt=1)
+let K=[x0-3,y0-6,x1-x0+6,y1-y0+9];if(nu&&d1>d0){const ma=Math.max((d1-d0)*1.9,42),mh=Math.max((d3-d2)*2.4,38),D=[(d0+d1)/2-ma/2,(d2+d3)/2-mh*.33,ma,mh];K=K.map((v,n)=>v+(D[n]-v)*zt)}
+const bw=K[2],bh=K[3],maat=Math.min(4.2,21/(Math.min(svg.clientWidth/bw,svg.clientHeight/bh)||1)),lab=namen.map(([m,an,t,dy])=>`<text x="${m[0].toFixed(1)}" y="${(m[1]+dy).toFixed(1)}" text-anchor="${an}" style="font:700 ${maat.toFixed(2)}px Inter,Helvetica,Arial,sans-serif">${t}</text>`).join('');
+svg.setAttribute('viewBox',K.map(v=>v.toFixed(2)).join(' '));
+svg.innerHTML=uit+`<g fill="${I}" stroke="${V}" stroke-width="${(maat*.26).toFixed(2)}" stroke-linejoin="round" paint-order="stroke" pointer-events="none">${lab}</g>${op?`<text x="${op[0].toFixed(1)}" y="${(op[1]+maat*.3).toFixed(1)}" text-anchor="middle" fill="${I}" pointer-events="none" style="font:700 ${(maat*.85).toFixed(2)}px Inter,Helvetica,Arial,sans-serif">${W.find(x=>x[0]===nu)[2]}</text>`:''}`};
+let raf=0;const later=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;teken()})};
+// inzoomen op een woning
+const $=i=>document.getElementById(i),stil=matchMedia('(prefers-reduced-motion:reduce)').matches;let loop=0;
+const naar=(doel,klaar)=>{cancelAnimationFrame(loop);const van=zt,t0=performance.now(),duur=stil?0:550;const stap=n=>{const p=duur?Math.min(1,Math.max(0,(n-t0)/duur)):1,e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;zt=van+(doel-van)*e;teken();if(p<1)loop=requestAnimationFrame(stap);else if(klaar)klaar()};stap(t0)};
+const kies=c=>{const w=W.find(x=>x[0]===c);if(!w)return;const wissel=nu&&nu!==c&&zt>.5;nu=c;alleen='';kn.forEach(x=>x.setAttribute('aria-pressed',false));if(wissel)zt=.45;
+$('wwPlek').textContent=w[1];$('wwNaam').textContent=w[2];$('wwWoning').hidden=false;naar(1)};
+const terug=()=>{if(!nu)return;$('wwWoning').hidden=true;naar(0,()=>{nu='';teken()})};
+const buur=d=>{const n=W.findIndex(x=>x[0]===nu);kies(W[(n+d+W.length)%W.length][0])};
+$('wwTerug').addEventListener('click',()=>{terug();svg.focus({preventScroll:true})});$('wwVorige').addEventListener('click',()=>buur(-1));$('wwVolgende').addEventListener('click',()=>buur(1));
+let druk=null;svg.addEventListener('pointerdown',e=>{druk=[e.clientX,e.clientY]});addEventListener('pointercancel',()=>druk=null);
+addEventListener('pointerup',e=>{const b=druk;druk=null;if(!b||Math.hypot(e.clientX-b[0],e.clientY-b[1])>8)return;const h=document.elementsFromPoint(e.clientX,e.clientY).find(x=>svg.contains(x)&&x.dataset&&(x.dataset.w||x.dataset.dicht));if(h&&h.dataset.w&&h.dataset.w!==nu)kies(h.dataset.w);else terug()});
+addEventListener('keydown',e=>{if(e.key==='Escape')terug()});
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();buur(1)}});
+const kn=[...document.querySelectorAll('.ww-knoppen button')];kn.forEach(b=>b.addEventListener('click',()=>{terug();alleen=alleen===b.dataset.f?'':b.dataset.f;kn.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===alleen));later()}));
+// tekent opnieuw zodra de pagina zichtbaar wordt of van maat verandert
+new ResizeObserver(later).observe(svg);teken();
 })();
 </script>
