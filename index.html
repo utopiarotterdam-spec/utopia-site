@@ -258,7 +258,6 @@ nav{transition:opacity .5s ease .15s}
 #wonen{--groen:#39ff14;--muted:#6b6b6b;font-size:17px;padding-top:80px}
 #wonen h2{text-transform:none}
 #wonen .leden-naam{display:inline;text-decoration-color:currentColor}
-@media(max-width:520px){.menu{flex-wrap:wrap;justify-content:flex-end;gap:2px 14px;max-width:205px}.menu a{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){#wonen *{transition:none!important}}
 #wonen .ww-kop{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end;padding:clamp(16px,4vh,48px) clamp(20px,4vw,48px) 0}
 #wonen .ww-kop h1{font-weight:700;font-size:clamp(38px,6.6vw,84px);line-height:1;letter-spacing:-.04em}
@@ -288,6 +287,24 @@ nav{transition:opacity .5s ease .15s}
 #wonen .ww-beeld figcaption{margin-top:10px;font-size:15px;line-height:1.45;max-width:62ch}#wonen .ww-beeld b{font-weight:700}
 @media(max-width:700px){#wonen .ww-beeld figure{grid-column:1/-1}#wonen .ww-beeld figure:not(.groot) img{aspect-ratio:auto}}
 @media(max-width:700px){#wonen .ww-tekst{grid-template-columns:minmax(0,1fr)}#wonen #wwAxo{height:auto;aspect-ratio:1/1.02}#wonen .ww-knoppen button{font-size:15px;padding:8px 12px 8px 8px}}
+
+/* ── Menu als aaneengesloten knoppenbalk ── */
+nav{align-items:center;padding-top:16px;padding-bottom:16px}
+.menu{gap:0}
+.menu a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700;font-size:16px;white-space:nowrap;transition:background .15s,color .15s}
+.menu a+a{margin-left:-2px}
+.menu a:hover{background:#39ff14;color:var(--ink)}
+.menu a.on{background:var(--ink);color:#fff}
+.menu a:focus-visible{outline:3px solid #39ff14;outline-offset:2px;z-index:1}
+.lid-wrap{padding-top:100px}
+@media(max-width:660px){
+  /* telefoon: twee rijen van twee; de pagina's beginnen iets lager omdat de balk hoger is */
+  nav{gap:10px}.brand{font-size:17px}
+  .menu{display:grid;grid-template-columns:auto auto;padding:0 0 2px 2px}
+  .menu a,.menu a+a{margin:0 0 -2px -2px;font-size:13px;min-height:40px;padding:4px 8px}
+  .tn-label{padding-top:128px}#wonen{padding-top:108px}.leden-kop:first-child{padding-top:132px}#contact .ct{padding-top:132px}.lid-wrap{padding-top:120px}
+}
+@media(max-width:350px){.brand{font-size:14px}.menu a,.menu a+a{font-size:12px;padding:4px 6px}}
 </style>
 
 <!-- BEGINPAGINA -->
